@@ -4,9 +4,10 @@
 curated keyframe set → World Labs Atlas / Tencent HY-World 2.0 →
 navigable 3D world.
 
-> Status: staged local repo, **proven end-to-end on a synthetic
-> disjoint-cut movie** (see Proof). Not yet pushed to GitHub (see
-> "GitHub" below). No copyrighted movie processed; Atlas/HY generation
+> Status: **proven end-to-end on a synthetic disjoint-cut movie**
+> (see Proof), pushed to GitHub (see "GitHub" below). Binary proof
+> assets (mp4/jpg/png) remain local — connector snapshot is UTF-8 only.
+> No copyrighted movie processed; Atlas/HY generation
 > not yet run (approval + spend gated).
 
 ## The core idea, corrected by research
@@ -145,12 +146,12 @@ Agent prompts: `docs/AGENT-PROMPTS.md`. All shared research aggregated:
 
 ## GitHub
 
-Staged locally at `~/workspace/3d-world-recreation`. The Muse GitHub App
-cannot create repositories (403, proven on earlier repos). User step:
-create empty repo `3d-world-recreation` under `winnerwinnee11-ops`
-(no README/gitignore/licence), add it to the Muse GitHub app selection,
-say done — then push + read-back verify. Nothing is pushed yet; do not
-claim otherwise.
+Live at https://github.com/winnerwinnee11-ops/3d-world-recreation
+(public, main). Text/code/docs/JSON pushed via GitHub connector snapshot
+and read-back verified 2026-12-25. Binary proof assets
+(examples/*.mp4, proof-run frames/masks/contact sheet) are not in the
+snapshot — the connector accepts UTF-8 files only; they remain in the
+local workspace and can be added via web upload if wanted.
 
 ## First objective checklist
 
@@ -158,7 +159,7 @@ claim otherwise.
 - [x] Repo: stages, gates, export payloads, real fallback adapters
 - [x] Proven end-to-end on synthetic disjoint-cut movie (6/6 shots,
       2 chunks, aligned clip + payloads, contact sheet inspected)
-- [ ] GitHub repo created by user → push
+- [x] GitHub repo created → text snapshot pushed + read-back verified
 - [x] ffmpeg keyframes + sharpness + dedup on real video file,
       contact sheet inspected (PySceneDetect/CLIP adapters optional)
 - [ ] VGGT alignment on one location's disjoint shots, overlap graph report
