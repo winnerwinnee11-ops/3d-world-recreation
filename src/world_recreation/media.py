@@ -24,10 +24,58 @@ def probe_duration(video):
               "-of","json",str(video)])
     return float(json.loads(r.stdout)["format"]["duration"])
 
-def extract_frames(video, out_dir, fps=2.0, width=640):
+def probe_stream(video):
+    r = _run(["ffprobe","-v","error","-select_streams","v:0",
+              "-show_entries","stream=width,height,codec_name,r_frame_rate",
+              "-of","json",str(video)])
+    st = json.loads(r.stdout)["streams"][0]
+    return {"width": st.get("width"), "height": st.get("height"),
+            "codec": st.get("codec_name")}
+
+def parse_cropdetect(text):
+    """Parse ffmpeg cropdetect stderr -> most common crop=w:h:x:y."""
+    import re
+    from collections import Counter
+    crops = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", text or "")
+    if not crops:
+        return None
+    (w,h,x,y), count = Counter(crops).most_common(1)[0]
+    return {"w": int(w), "h": int(h), "x": int(x), "y": int(y),
+            "samples": count}
+
+def detect_letterbox(video, sample_fractions=(0.15,0.35,0.55,0.75,0.9)):
+    """ffmpeg cropdetect at several timestamps; strip letterbox bars.
+    Returns crop dict or None. A crop keeping <50% of frame area is
+    rejected (likely a dark scene, not bars) and reported as None
+    with the raw detection kept under 'rejected' by the caller gate."""
+    dur = probe_duration(video); stream = probe_stream(video)
+    texts = []
+    for frac in sample_fractions:
+        r = subprocess.run(
+            ["ffmpeg","-v","info","-ss",str(round(dur*frac,2)),"-i",str(video),
+             "-t","1.0","-vf","cropdetect=limit=24:round=2:reset=0",
+             "-f","null","-"], capture_output=True, text=True)
+        texts.append(r.stderr)
+    crop = parse_cropdetect("\n".join(texts))
+    if not crop or not stream["width"]:
+        return None
+    crop["source_width"], crop["source_height"] = stream["width"], stream["height"]
+    crop["kept_area_fraction"] = round(
+        crop["w"]*crop["h"]/(stream["width"]*stream["height"]), 4)
+    crop["is_letterbox"] = (crop["w"] < stream["width"] or
+                            crop["h"] < stream["height"])
+    if crop["kept_area_fraction"] < 0.5:
+        return {**crop, "rejected": "crop keeps <50% area; dark scene, not bars"}
+    return crop
+
+def extract_frames(video, out_dir, fps=2.0, width=640, crop=None):
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    vf = f"fps={fps}"
+    if crop and crop.get("is_letterbox") and not crop.get("rejected"):
+        vf += f",crop={crop['w']}:{crop['h']}:{crop['x']}:{crop['y']}"
+    vf += f",scale={width}:-2"
     _run(["ffmpeg","-y","-v","error","-i",str(video),
-          "-vf",f"fps={fps},scale={width}:-2",str(out/"frame_%05d.jpg")])
+          "-vf",vf,str(out/"frame_%05d.jpg")])
     files = sorted(out.glob("frame_*.jpg"))
     return [(i/fps, f) for i, f in enumerate(files)]
 

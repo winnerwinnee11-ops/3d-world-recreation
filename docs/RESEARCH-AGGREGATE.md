@@ -97,3 +97,28 @@ DhIwKPMp4m1, 10 high-craft transitions: Toggle Squash, Hold to Confirm,
 Magnetic Button, Tab Pill Glide, Skeleton Handoff, Button to Progress,
 Origin-Aware Menu, Search Expand, Velocity Tilt, Liquid Heart) — filed
 in brain `agent-os-docs` wiki/ui-micro-interactions.md.
+
+## Gaps & upgrades applied 2026-12-25 (user research)
+
+Fragile/unverified: (1) zero real-movie/GPU-adapter proof — synthetic
+proof used histogram embeddings + 2D NCC shift-search, which cannot
+handle real 3D rotation/perspective/focal change; Pi3/MapAnything/
+VGGT + SAM 2 on real footage is the next milestone. (2) xfade
+crossfades in aligned_clip.mp4 can break HY-World WorldMirror 2.0
+(ghost frames corrupt depth/pose) — FIXED: hard cuts default,
+discrete frame folder is preferred input, crossfade review-only.
+(3) Focal/aspect normalisation — FIXED: ffmpeg cropdetect letterbox
+strip (multi-timestamp, <50% area rejected) + geometry.py aspect/
+focal grouping before alignment. (4) Repo metadata + unchecked
+milestones — plan in docs/REPO-METADATA.md (connector has no
+metadata tool); milestones stay unchecked in README/ROADMAP.
+
+Modern upgrades wired as optional adapters (adapters.py, hard gate
+if explicitly requested but not installed): environment filter
+Qwen2.5-VL-7B (Apache-2.0; 3B research/non-commercial) / Florence-2
+(MIT 0.23/0.77B); alignment Pi3/pi-cubed (BSD-2-Clause,
+permutation-equivariant, affine-invariant poses) / MapAnything
+(apache weights); gap filling Depth Anything 3 (Apache checkpoints
+SMALL/BASE/METRIC/MONO, LARGE/GIANT CC BY-NC) / ViewCrafter
+(Apache-2.0 code) labelled generative; packaging SuperSplat +
+splat-transform .sog (~15-20x < PLY) / .spz (~10x) for Spark mobile.

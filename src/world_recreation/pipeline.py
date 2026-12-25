@@ -58,13 +58,24 @@ def run(shots, frames, out_dir, rights="private_research_owned_copy"):
     return manifest
 
 def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
-             min_sharpness=60.0, similarity_ceiling=0.97, max_frames=64):
+             min_sharpness=60.0, similarity_ceiling=0.97, max_frames=64,
+             transition="hard_cut", classifier="heuristic",
+             aligner="ncc", crop_letterbox=True):
     """Real end-to-end run on an actual video file.
-    PySceneDetect/CLIP/SAM2/VGGT plug in when installed; otherwise the
-    real fallback adapters in media.py run. Gates are hard stops."""
-    from . import media
+    Optional adapters (classifier=qwen2.5-vl|florence2,
+    aligner=pi3|mapanything|vggt) are hard gates: explicitly
+    requesting one that is not installed raises, never silently
+    falls back. Default fallbacks in media.py are real algorithms.
+    transition defaults to hard_cut; crossfade is review-only and
+    must never feed WorldMirror."""
+    from . import media, adapters
+    from .geometry import aspect_bucket, group_frames
     from .models import AlignmentEdge
-    from .render import render_aligned_clip, contact_sheet
+    from .render import render_aligned_clip, contact_sheet, export_discrete_frames
+    if aligner != "ncc":
+        adapters.align_feedforward([], backend=aligner)  # hard gate
+    if classifier != "heuristic":
+        adapters.require(classifier)  # hard gate before any work
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     try:
         from .shots import detect_shots_pyscenedetect
@@ -72,12 +83,21 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
     except Exception:
         shots = media.detect_shots_histogram(movie_path)
         shot_method = "histogram_fallback(pyscenedetect_not_installed)"
-    extracted = media.extract_frames(movie_path, out/"frames", fps=fps)
+    crop = media.detect_letterbox(movie_path) if crop_letterbox else None
+    extracted = media.extract_frames(movie_path, out/"frames", fps=fps, crop=crop)
     # classify shots by middle frame, assign frames to shots
     for s in shots:  # majority vote over shot frames (mid-frame is fragile)
-        votes = [media.classify_shot(f) for t, f in extracted
-                 if s.start_s <= t < s.end_s]
-        s.kind = max(set(votes), key=votes.count) if votes else "unknown"
+        shot_frames = [f for t, f in extracted if s.start_s <= t < s.end_s]
+        if classifier != "heuristic" and shot_frames:
+            s.kind = adapters.classify_shot_vlm(
+                shot_frames[len(shot_frames)//2], backend=classifier)
+        else:
+            votes = [media.classify_shot(f) for f in shot_frames]
+            s.kind = max(set(votes), key=votes.count) if votes else "unknown"
+        if shot_frames:
+            from PIL import Image as _Im
+            with _Im.open(shot_frames[0]) as _im: w, h = _im.size
+            s.aspect_ratio = round(w/h, 4) if h else None
     kept_shots, dropped_shots = filter_environment_shots(shots)
     kept_ids = {s.shot_id for s in kept_shots}
     frames, prev_by_shot = [], {}
@@ -91,10 +111,15 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
             mask_path = str(out/"masks"/f"{fid}.png")
             dyn = media.dynamic_mask(prev_by_shot[shot.shot_id], path, mask_path)
         prev_by_shot[shot.shot_id] = path
+        from PIL import Image as _Im
+        with _Im.open(path) as _im: _w, _h = _im.size
         frames.append(Keyframe(fid, shot.shot_id, round(t,3), path=str(path),
                                sharpness=round(media.sharpness(path),1),
                                embedding=media.embedding(path),
-                               mask_path=mask_path, dynamic_fraction=round(dyn,4)))
+                               mask_path=mask_path, dynamic_fraction=round(dyn,4),
+                               width=_w, height=_h,
+                               aspect_ratio=round(_w/_h,4) if _h else None,
+                               focal_group=shot.focal_group))
     frames = sharpness_gate(frames, min_sharpness=min_sharpness,
                             max_dynamic_fraction=0.60)
     selected = dedup(frames, max_frames=max_frames,
@@ -110,11 +135,16 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
     chunks, orphans, accepted, rejected = build_chunks(list(by_id), edges)
     for c in chunks:  # order frames by time inside chunk for the clip
         c["frames"].sort(key=lambda fid: by_id[fid].timestamp_s)
+    geometry_groups = group_frames(selected)
+    for c in chunks:
+        c["geometry_groups"] = sorted({f"{aspect_bucket(by_id[f].width, by_id[f].height)}|{by_id[f].focal_group}" for f in c["frames"]})
     ordered = [by_id[fid] for c in chunks for fid in c["frames"]]
     clip_path = None
+    discrete_index = export_discrete_frames(chunks, by_id, out/"discrete_frames") if chunks else []
     if ordered:
         clip_path = render_aligned_clip([f.path for f in ordered],
-                                        out/"aligned_clip.mp4")
+                                        out/"aligned_clip.mp4",
+                                        transition=transition)
     sheet_entries = [(f.path, f"{f.frame_id} {f.shot_id} t={f.timestamp_s}s "
                               f"sharp={f.sharpness:.0f} dyn={f.dynamic_fraction:.2f}")
                      for f in selected]
@@ -128,7 +158,14 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
              "chunks_found": len(chunks), "orphan_frames": orphans,
              "rights": rights,
              "upload_allowed": rights in ("public_domain","own_capture","licensed"),
-             "aligned_clip": clip_path, "contact_sheet": sheet_path}
+             "aligned_clip": clip_path, "contact_sheet": sheet_path,
+             "transition": transition,
+             "letterbox_crop": crop,
+             "classifier": classifier, "aligner": aligner,
+             "geometry_groups": geometry_groups,
+             "discrete_frames": len(discrete_index),
+             "adapter_status": {n: adapters.adapter_status(n)["available"]
+                                for n in adapters.ADAPTERS}}
     manifest = {"movie": str(movie_path), "shots_kept": [to_dict(s) for s in kept_shots],
                 "shots_dropped": dropped_shots,
                 "frames": [{k:v for k,v in to_dict(f).items() if k != "embedding"}
@@ -142,7 +179,10 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
                            "research-grade adapter); chunks merge only on measured "
                            "overlap >=0.20; portal joins + Atlas/HY fill are generative"}
     write_json(out/"manifest.json", manifest)
-    write_json(out/"aligned_clip_plan.json", clip_plan(chunks, by_id))
+    write_json(out/"aligned_clip_plan.json",
+               clip_plan(chunks, by_id, transition=transition))
     write_json(out/"atlas_payload.json", atlas_payload(chunks, by_id))
-    write_json(out/"hyworld_payload.json", hyworld_payload(chunks))
+    write_json(out/"hyworld_payload.json", hyworld_payload(
+        chunks, discrete_frames_dir=str(out/"discrete_frames")))
+    write_json(out/"discrete_frames_index.json", discrete_index)
     return manifest

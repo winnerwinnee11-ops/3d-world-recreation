@@ -29,11 +29,18 @@ Hard rules:
    anything. Report: shots detected/kept/dropped with reasons, frames
    selected/rejected, chunks + sizes, orphans, aligned clip path.
 7. Atlas gets the keyframe IMAGES (atlas_payload.json), HY-World gets
-   aligned_clip.mp4 (hyworld_payload.json). No spend/upload without
-   explicit approval + spend cap; draft first.
-8. Label honestly: reconstructed (measured overlap) vs generative fill
-   (Atlas/HY hallucination, portals). A crossfaded clip is an ordering
-   proof, not novel-view motion.
+   the discrete frame folder (hyworld_payload.json preferred input).
+   aligned_clip.mp4 is HARD CUTS only — never feed a crossfaded clip
+   to WorldMirror (ghost frames corrupt depth/pose). No spend/upload
+   without explicit approval + spend cap; draft first.
+8. Strip letterbox bars (cropdetect) and group shots by aspect/focal
+   before alignment. VLM classifier (Florence-2/Qwen2.5-VL-7B) and
+   Pi3/MapAnything aligner are optional adapters; explicitly
+   requesting an uninstalled one must fail loudly.
+9. Label honestly: reconstructed (measured overlap) vs generative fill
+   (Atlas/HY hallucination, portals, Depth Anything 3/ViewCrafter
+   gap views). A hard-cut clip is an ordering proof, not novel-view
+   motion.
 ```
 
 ## Stage prompts (one per task, Manhattan job-decomposition style)
@@ -51,11 +58,13 @@ Hard rules:
    (VGGT poses if GPU, else NCC); build overlap graph; connected
    components at >=0.20 are world chunks; report edges accepted/
    rejected and orphans. Zero-overlap = portal, never merge."
-5. **Export:** "Render aligned_clip.mp4 (xfade, chunk order), write
-   atlas_payload.json (images per chunk) + hyworld_payload.json +
-   manifest.json with gates and provenance."
+5. **Export:** "Render aligned_clip.mp4 (HARD CUTS, chunk order — no
+   xfade), export discrete_frames/<chunk>/, write atlas_payload.json
+   (images per chunk) + hyworld_payload.json (discrete frames
+   preferred) + manifest.json with gates and provenance."
 6. **Generate (approval-gated):** "Atlas draft splat on chunk 1 only,
    spend cap $1; or HY WorldMirror on Kaggle. Inspect renders vs source
    frames; reject blobs/mush; only then call it a world zone."
-7. **View:** "SuperSplat clean -> SOG/SPZ -> Spark viewer, auto-tour,
-   tap takeover, 500-800k splats phone budget, screenshot gate."
+7. **View:** "SuperSplat clean -> splat-transform .sog/.spz -> Spark
+   viewer, auto-tour, tap takeover, 500-800k splats phone budget,
+   screenshot gate."

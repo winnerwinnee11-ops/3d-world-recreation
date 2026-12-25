@@ -49,3 +49,70 @@ class TestRealPipeline(unittest.TestCase):
             for name in ("manifest.json","aligned_clip.mp4","contact_sheet.jpg",
                          "atlas_payload.json","hyworld_payload.json"):
                 self.assertTrue((pathlib.Path(td)/"out"/name).exists(), name)
+
+class TestUpgrades2026(unittest.TestCase):
+    def test_hard_cut_default_no_xfade(self):
+        from world_recreation.export import clip_plan, hyworld_payload
+        from world_recreation.models import Keyframe
+        f = Keyframe("frame_000", "s", 0.0, path="x.jpg")
+        plan = clip_plan([{"chunk_id": "world_00", "frames": ["frame_000"]}],
+                         {"frame_000": f})
+        self.assertEqual(plan["transition"], "hard_cut")
+        self.assertEqual(plan["segments"][0]["crossfade_s"], 0.0)
+        hy = hyworld_payload([{"chunk_id": "world_00"}])
+        self.assertIn("discrete", hy["preferred_input"])
+        self.assertIn("crossfad", hy["warning"])
+
+    def test_cropdetect_parse_and_geometry_groups(self):
+        from world_recreation.media import parse_cropdetect
+        from world_recreation.geometry import aspect_bucket, focal_group, group_frames
+        from world_recreation.models import Keyframe
+        txt = "crop=640:272:0:44\ncrop=640:272:0:44\ncrop=640:360:0:0"
+        self.assertEqual(parse_cropdetect(txt)["h"], 272)
+        self.assertEqual(aspect_bucket(640, 272), "2.39:1")
+        self.assertEqual(aspect_bucket(640, 360), "16:9")
+        self.assertEqual(focal_group(0.6), "wide")
+        self.assertEqual(focal_group(1.0), "normal")
+        self.assertEqual(focal_group(2.0), "tele")
+        self.assertEqual(focal_group(None), "unknown")
+        frames = [Keyframe("a", "s", 0, width=640, height=272),
+                  Keyframe("b", "s", 1, width=640, height=360)]
+        self.assertEqual(len(group_frames(frames)), 2)
+
+    def test_adapter_registry_and_hard_gate(self):
+        from world_recreation import adapters
+        self.assertEqual(adapters.parse_vlm_label("Environment"), "environment")
+        self.assertEqual(adapters.parse_vlm_label("face dialogue"), "dialogue")
+        self.assertIn("non-commercial", adapters.ADAPTERS["qwen2.5-vl"]["licence"])
+        self.assertIn("MIT", adapters.ADAPTERS["florence2"]["licence"])
+        plan = adapters.gapfill_plan({"chunk_id": "world_00"})
+        self.assertEqual(plan["label"], "generative_fill_not_measured")
+        if not adapters.adapter_status("pi3")["available"]:
+            with self.assertRaises(adapters.AdapterUnavailable):
+                adapters.align_feedforward([], backend="pi3")
+
+    def test_letterbox_stripped_and_discrete_frames(self):
+        import subprocess
+        from world_recreation.synthetic import make_test_movie
+        from world_recreation.media import detect_letterbox, extract_frames
+        from world_recreation.pipeline import run_real
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as td:
+            td = pathlib.Path(td)
+            movie = td/"movie.mp4"; make_test_movie(movie)
+            boxed = td/"boxed.mp4"  # 640x360 -> pad to 640x480 letterbox
+            subprocess.run(["ffmpeg","-y","-v","error","-i",str(movie),
+                            "-vf","pad=640:480:0:60:black","-c:a","copy",
+                            str(boxed)], check=True)
+            crop = detect_letterbox(boxed)
+            self.assertIsNotNone(crop)
+            self.assertTrue(crop["is_letterbox"], crop)
+            self.assertLess(crop["h"], 480)
+            frames = extract_frames(boxed, td/"fr", fps=1.0, crop=crop)
+            with Image.open(frames[0][1]) as _im: w, h = _im.size
+            self.assertLess(h, 480)
+            m = run_real(movie, td/"out", rights="own_capture")
+            self.assertEqual(m["gates"]["transition"], "hard_cut")
+            self.assertGreater(m["gates"]["discrete_frames"], 0)
+            self.assertTrue((td/"out"/"discrete_frames_index.json").exists())
+            self.assertTrue(m["gates"]["geometry_groups"])

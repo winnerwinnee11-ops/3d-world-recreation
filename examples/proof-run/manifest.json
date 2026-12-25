@@ -7,7 +7,9 @@
       "end_s": 4.0,
       "detector_score": 0.55,
       "kind": "environment",
-      "location": null
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "shot_id": "shot_0001",
@@ -15,7 +17,9 @@
       "end_s": 8.0,
       "detector_score": 0.55,
       "kind": "environment",
-      "location": null
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "shot_id": "shot_0003",
@@ -23,7 +27,9 @@
       "end_s": 14.0,
       "detector_score": 0.55,
       "kind": "environment",
-      "location": null
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "shot_id": "shot_0004",
@@ -31,7 +37,9 @@
       "end_s": 17.0,
       "detector_score": 0.55,
       "kind": "environment",
-      "location": null
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     }
   ],
   "shots_dropped": [
@@ -55,7 +63,11 @@
       "mask_path": null,
       "dynamic_fraction": 0.0,
       "selected": false,
-      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_001",
@@ -67,7 +79,11 @@
       "mask_path": "examples/proof-run/masks/frame_001.png",
       "dynamic_fraction": 0.0217,
       "selected": false,
-      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_002",
@@ -79,7 +95,11 @@
       "mask_path": "examples/proof-run/masks/frame_002.png",
       "dynamic_fraction": 0.1022,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_003",
@@ -91,7 +111,11 @@
       "mask_path": "examples/proof-run/masks/frame_003.png",
       "dynamic_fraction": 0.0501,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_004",
@@ -103,7 +127,11 @@
       "mask_path": "examples/proof-run/masks/frame_004.png",
       "dynamic_fraction": 0.0728,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_005",
@@ -115,7 +143,11 @@
       "mask_path": "examples/proof-run/masks/frame_005.png",
       "dynamic_fraction": 0.052,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_006",
@@ -127,7 +159,11 @@
       "mask_path": "examples/proof-run/masks/frame_006.png",
       "dynamic_fraction": 0.0479,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_007",
@@ -139,7 +175,11 @@
       "mask_path": "examples/proof-run/masks/frame_007.png",
       "dynamic_fraction": 0.0511,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_008",
@@ -151,7 +191,11 @@
       "mask_path": null,
       "dynamic_fraction": 0.0,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_009",
@@ -163,7 +207,11 @@
       "mask_path": "examples/proof-run/masks/frame_009.png",
       "dynamic_fraction": 0.0728,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_010",
@@ -175,7 +223,11 @@
       "mask_path": "examples/proof-run/masks/frame_010.png",
       "dynamic_fraction": 0.0711,
       "selected": false,
-      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_011",
@@ -187,7 +239,11 @@
       "mask_path": "examples/proof-run/masks/frame_011.png",
       "dynamic_fraction": 0.2612,
       "selected": false,
-      "reject_reason": "blur sharpness=4<60"
+      "reject_reason": "blur sharpness=4<60",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_012",
@@ -199,7 +255,11 @@
       "mask_path": "examples/proof-run/masks/frame_012.png",
       "dynamic_fraction": 0.0293,
       "selected": false,
-      "reject_reason": "blur sharpness=4<60"
+      "reject_reason": "blur sharpness=4<60",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_013",
@@ -211,7 +271,11 @@
       "mask_path": "examples/proof-run/masks/frame_013.png",
       "dynamic_fraction": 0.273,
       "selected": false,
-      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_014",
@@ -223,7 +287,11 @@
       "mask_path": "examples/proof-run/masks/frame_014.png",
       "dynamic_fraction": 0.0743,
       "selected": false,
-      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_015",
@@ -235,7 +303,11 @@
       "mask_path": "examples/proof-run/masks/frame_015.png",
       "dynamic_fraction": 0.0792,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_016",
@@ -247,7 +319,11 @@
       "mask_path": null,
       "dynamic_fraction": 0.0,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_017",
@@ -259,7 +335,11 @@
       "mask_path": "examples/proof-run/masks/frame_017.png",
       "dynamic_fraction": 0.043,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_018",
@@ -271,7 +351,11 @@
       "mask_path": "examples/proof-run/masks/frame_018.png",
       "dynamic_fraction": 0.0624,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_019",
@@ -283,7 +367,11 @@
       "mask_path": "examples/proof-run/masks/frame_019.png",
       "dynamic_fraction": 0.0633,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_020",
@@ -295,7 +383,11 @@
       "mask_path": "examples/proof-run/masks/frame_020.png",
       "dynamic_fraction": 0.0627,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_021",
@@ -307,7 +399,11 @@
       "mask_path": "examples/proof-run/masks/frame_021.png",
       "dynamic_fraction": 0.0444,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_022",
@@ -319,7 +415,11 @@
       "mask_path": "examples/proof-run/masks/frame_022.png",
       "dynamic_fraction": 0.0594,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_023",
@@ -331,7 +431,11 @@
       "mask_path": "examples/proof-run/masks/frame_023.png",
       "dynamic_fraction": 0.0602,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_024",
@@ -343,7 +447,11 @@
       "mask_path": null,
       "dynamic_fraction": 0.0,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_025",
@@ -355,7 +463,11 @@
       "mask_path": "examples/proof-run/masks/frame_025.png",
       "dynamic_fraction": 0.044,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_026",
@@ -367,7 +479,11 @@
       "mask_path": "examples/proof-run/masks/frame_026.png",
       "dynamic_fraction": 0.0596,
       "selected": false,
-      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_027",
@@ -379,7 +495,11 @@
       "mask_path": "examples/proof-run/masks/frame_027.png",
       "dynamic_fraction": 0.0424,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_028",
@@ -391,7 +511,11 @@
       "mask_path": "examples/proof-run/masks/frame_028.png",
       "dynamic_fraction": 0.0434,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     },
     {
       "frame_id": "frame_029",
@@ -403,7 +527,11 @@
       "mask_path": "examples/proof-run/masks/frame_029.png",
       "dynamic_fraction": 0.0428,
       "selected": true,
-      "reject_reason": null
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
     }
   ],
   "selected_frame_ids": [
@@ -454,6 +582,9 @@
           "type": "door_portal",
           "note": "zero/low overlap: connection is authored, not reconstructed"
         }
+      ],
+      "geometry_groups": [
+        "16:9|unknown"
       ]
     },
     {
@@ -469,7 +600,10 @@
         "frame_009",
         "frame_015"
       ],
-      "portal_to": []
+      "portal_to": [],
+      "geometry_groups": [
+        "16:9|unknown"
+      ]
     }
   ],
   "orphan_frames": [],
@@ -1876,7 +2010,57 @@
     "rights": "own_capture",
     "upload_allowed": true,
     "aligned_clip": "examples/proof-run/aligned_clip.mp4",
-    "contact_sheet": "examples/proof-run/contact_sheet.jpg"
+    "contact_sheet": "examples/proof-run/contact_sheet.jpg",
+    "transition": "hard_cut",
+    "letterbox_crop": {
+      "w": 640,
+      "h": 360,
+      "x": 0,
+      "y": 0,
+      "samples": 44,
+      "source_width": 640,
+      "source_height": 360,
+      "kept_area_fraction": 1.0,
+      "is_letterbox": false
+    },
+    "classifier": "heuristic",
+    "aligner": "ncc",
+    "geometry_groups": {
+      "16:9|unknown": [
+        "frame_002",
+        "frame_003",
+        "frame_004",
+        "frame_005",
+        "frame_006",
+        "frame_007",
+        "frame_008",
+        "frame_009",
+        "frame_015",
+        "frame_016",
+        "frame_017",
+        "frame_018",
+        "frame_019",
+        "frame_020",
+        "frame_021",
+        "frame_022",
+        "frame_023",
+        "frame_024",
+        "frame_025",
+        "frame_027",
+        "frame_028",
+        "frame_029"
+      ]
+    },
+    "discrete_frames": 22,
+    "adapter_status": {
+      "qwen2.5-vl": false,
+      "florence2": false,
+      "pi3": false,
+      "mapanything": false,
+      "vggt": false,
+      "depth-anything-3": false,
+      "viewcrafter": false
+    }
   },
   "honesty": "overlap measured by NCC shift search (VGGT/MASt3R is the research-grade adapter); chunks merge only on measured overlap >=0.20; portal joins + Atlas/HY fill are generative"
 }

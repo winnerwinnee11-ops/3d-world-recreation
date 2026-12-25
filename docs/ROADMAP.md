@@ -1,11 +1,26 @@
 # Roadmap
 
-Objective 1 (current): movie -> aligned clip + keyframes -> Atlas/HY -> navigable chunk worlds.
-1. GitHub push after user creates repo.
-2. Real PySceneDetect+ffmpeg run on public-domain test clip; contact sheet.
-3. Environment-shot classifier; CLIP dedup on real frames.
-4. SAM 2 masking adapter (Kaggle T4).
-5. VGGT alignment adapter + measured overlap graph (Kaggle T4, chunk 8-16 frames).
-6. Atlas draft splat on one chunk; HY WorldMirror comparison; inspect.
-7. Spark viewer + portal-linked multi-chunk tour; phone test.
-8. Agent wrapper: one command, stage reports, spend/quota gates, resume.
+Objective 1 (current): movie -> aligned hard-cut clip + discrete
+keyframes -> Atlas/HY -> navigable chunk worlds.
+
+Done:
+- [x] Pipeline + gates + payloads, proven on synthetic disjoint-cut movie
+- [x] GitHub repo created, text snapshot pushed + read-back verified
+- [x] Hard cuts by default (xfade banned for reconstruction input),
+      discrete frame folder export
+- [x] cropdetect letterbox stripping + focal/aspect grouping
+- [x] Optional adapter interfaces: Qwen2.5-VL/Florence-2 classify,
+      Pi3/MapAnything/VGGT align, Depth Anything 3/ViewCrafter gapfill
+      (hard gate when explicitly requested but not installed)
+
+Next (unchecked milestones — no claim without inspected output):
+1. Real-movie/GPU proof: Pi3 or MapAnything + SAM 2 on real disjoint
+   shots (public-domain/owned), measured overlap graph report.
+   NCC fallback cannot handle rotation/perspective/focal change.
+2. VLM classifier run (Florence-2 MIT first) vs heuristic on real shots.
+3. Atlas draft splat ($0.50, spend cap) or HY WorldMirror run on one
+   chunk from discrete frames; inspect renders vs source.
+4. SuperSplat clean -> .sog/.spz -> Spark viewer mount, phone test
+   (500-800k splats, movement + screenshot gate).
+5. Repo description/topics (docs/REPO-METADATA.md, web UI/gh CLI).
+6. Agent wrapper: one command, stage reports, spend/quota gates, resume.

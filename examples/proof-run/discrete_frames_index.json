@@ -1,0 +1,153 @@
+[
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_016",
+    "path": "examples/proof-run/discrete_frames/world_00/000_frame_016.jpg",
+    "timestamp_s": 10.0
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_017",
+    "path": "examples/proof-run/discrete_frames/world_00/001_frame_017.jpg",
+    "timestamp_s": 10.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/001_frame_017_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_018",
+    "path": "examples/proof-run/discrete_frames/world_00/002_frame_018.jpg",
+    "timestamp_s": 11.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/002_frame_018_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_019",
+    "path": "examples/proof-run/discrete_frames/world_00/003_frame_019.jpg",
+    "timestamp_s": 11.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/003_frame_019_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_020",
+    "path": "examples/proof-run/discrete_frames/world_00/004_frame_020.jpg",
+    "timestamp_s": 12.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/004_frame_020_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_021",
+    "path": "examples/proof-run/discrete_frames/world_00/005_frame_021.jpg",
+    "timestamp_s": 12.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/005_frame_021_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_022",
+    "path": "examples/proof-run/discrete_frames/world_00/006_frame_022.jpg",
+    "timestamp_s": 13.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/006_frame_022_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_023",
+    "path": "examples/proof-run/discrete_frames/world_00/007_frame_023.jpg",
+    "timestamp_s": 13.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/007_frame_023_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_024",
+    "path": "examples/proof-run/discrete_frames/world_00/008_frame_024.jpg",
+    "timestamp_s": 14.0
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_025",
+    "path": "examples/proof-run/discrete_frames/world_00/009_frame_025.jpg",
+    "timestamp_s": 14.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/009_frame_025_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_027",
+    "path": "examples/proof-run/discrete_frames/world_00/010_frame_027.jpg",
+    "timestamp_s": 15.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/010_frame_027_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_028",
+    "path": "examples/proof-run/discrete_frames/world_00/011_frame_028.jpg",
+    "timestamp_s": 16.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/011_frame_028_mask.png"
+  },
+  {
+    "chunk_id": "world_00",
+    "frame_id": "frame_029",
+    "path": "examples/proof-run/discrete_frames/world_00/012_frame_029.jpg",
+    "timestamp_s": 16.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_00/012_frame_029_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_002",
+    "path": "examples/proof-run/discrete_frames/world_01/000_frame_002.jpg",
+    "timestamp_s": 1.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/000_frame_002_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_003",
+    "path": "examples/proof-run/discrete_frames/world_01/001_frame_003.jpg",
+    "timestamp_s": 1.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/001_frame_003_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_004",
+    "path": "examples/proof-run/discrete_frames/world_01/002_frame_004.jpg",
+    "timestamp_s": 2.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/002_frame_004_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_005",
+    "path": "examples/proof-run/discrete_frames/world_01/003_frame_005.jpg",
+    "timestamp_s": 2.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/003_frame_005_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_006",
+    "path": "examples/proof-run/discrete_frames/world_01/004_frame_006.jpg",
+    "timestamp_s": 3.0,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/004_frame_006_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_007",
+    "path": "examples/proof-run/discrete_frames/world_01/005_frame_007.jpg",
+    "timestamp_s": 3.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/005_frame_007_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_008",
+    "path": "examples/proof-run/discrete_frames/world_01/006_frame_008.jpg",
+    "timestamp_s": 4.0
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_009",
+    "path": "examples/proof-run/discrete_frames/world_01/007_frame_009.jpg",
+    "timestamp_s": 4.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/007_frame_009_mask.png"
+  },
+  {
+    "chunk_id": "world_01",
+    "frame_id": "frame_015",
+    "path": "examples/proof-run/discrete_frames/world_01/008_frame_015.jpg",
+    "timestamp_s": 7.5,
+    "mask_path": "examples/proof-run/discrete_frames/world_01/008_frame_015_mask.png"
+  }
+]

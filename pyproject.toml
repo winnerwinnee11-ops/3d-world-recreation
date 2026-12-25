@@ -11,3 +11,7 @@ sharp=["sharp-frames"]
 clip=["open-clip-torch"]
 mask=["sam2"]
 align=["vggt"]
+vlm=["transformers","torch"]
+align-pi3=["torch"]  # + git install yyfz/Pi3 (BSD-2-Clause)
+align-mapanything=["torch"]  # + facebook/map-anything-apache weights
+gapfill=["torch"]  # Depth Anything 3 Apache checkpoints / ViewCrafter

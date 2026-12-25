@@ -1,13 +1,15 @@
 {
   "fps": 24,
+  "transition": "hard_cut",
   "segments": [
     {
       "frame_id": "frame_016",
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00021.jpg",
       "timestamp_s": 10.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": null
     },
     {
@@ -15,8 +17,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00022.jpg",
       "timestamp_s": 10.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_017.png"
     },
     {
@@ -24,8 +27,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00023.jpg",
       "timestamp_s": 11.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_018.png"
     },
     {
@@ -33,8 +37,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00024.jpg",
       "timestamp_s": 11.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_019.png"
     },
     {
@@ -42,8 +47,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00025.jpg",
       "timestamp_s": 12.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_020.png"
     },
     {
@@ -51,8 +57,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00026.jpg",
       "timestamp_s": 12.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_021.png"
     },
     {
@@ -60,8 +67,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00027.jpg",
       "timestamp_s": 13.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_022.png"
     },
     {
@@ -69,8 +77,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00028.jpg",
       "timestamp_s": 13.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_023.png"
     },
     {
@@ -78,8 +87,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00029.jpg",
       "timestamp_s": 14.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": null
     },
     {
@@ -87,8 +97,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00030.jpg",
       "timestamp_s": 14.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_025.png"
     },
     {
@@ -96,8 +107,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00032.jpg",
       "timestamp_s": 15.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_027.png"
     },
     {
@@ -105,8 +117,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00033.jpg",
       "timestamp_s": 16.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_028.png"
     },
     {
@@ -114,8 +127,9 @@
       "chunk_id": "world_00",
       "source_path": "examples/proof-run/frames/frame_00034.jpg",
       "timestamp_s": 16.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_029.png"
     },
     {
@@ -123,8 +137,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00003.jpg",
       "timestamp_s": 1.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_002.png"
     },
     {
@@ -132,8 +147,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00004.jpg",
       "timestamp_s": 1.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_003.png"
     },
     {
@@ -141,8 +157,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00005.jpg",
       "timestamp_s": 2.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_004.png"
     },
     {
@@ -150,8 +167,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00006.jpg",
       "timestamp_s": 2.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_005.png"
     },
     {
@@ -159,8 +177,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00007.jpg",
       "timestamp_s": 3.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_006.png"
     },
     {
@@ -168,8 +187,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00008.jpg",
       "timestamp_s": 3.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_007.png"
     },
     {
@@ -177,8 +197,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00009.jpg",
       "timestamp_s": 4.0,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": null
     },
     {
@@ -186,8 +207,9 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00010.jpg",
       "timestamp_s": 4.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_009.png"
     },
     {
@@ -195,10 +217,11 @@
       "chunk_id": "world_01",
       "source_path": "examples/proof-run/frames/frame_00016.jpg",
       "timestamp_s": 7.5,
-      "hold_s": 1.2,
-      "crossfade_s": 0.4,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
       "mask_path": "examples/proof-run/masks/frame_015.png"
     }
   ],
-  "ffmpeg_note": "render with ffmpeg xfade chain or zoompan per segment; smooth camera motion between poses comes from Atlas/HY novel-view generation, not from crossfades"
+  "ffmpeg_note": "HARD CUTS only for reconstruction input: xfade ghost frames corrupt WorldMirror depth/pose estimation. Preferred input is the discrete frame folder; crossfade is review-only. Smooth camera motion comes from Atlas/HY novel-view generation, not from transitions."
 }

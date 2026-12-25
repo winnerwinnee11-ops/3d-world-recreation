@@ -4,18 +4,24 @@ takes photos or video. The clip is review artifact + HY input +
 ordering proof for the Atlas keyframe set."""
 import json, pathlib
 
-def clip_plan(chunks, frames_by_id, fps=24, hold_s=1.2, crossfade_s=0.4):
+def clip_plan(chunks, frames_by_id, fps=24, hold_s=1.0,
+              transition="hard_cut", crossfade_s=0.0):
     segments = []
     for chunk in chunks:
         for fid in chunk["frames"]:
             f = frames_by_id[fid]
             segments.append({"frame_id": fid, "chunk_id": chunk["chunk_id"],
                              "source_path": f.path, "timestamp_s": f.timestamp_s,
-                             "hold_s": hold_s, "crossfade_s": crossfade_s,
+                             "hold_s": hold_s, "transition": transition,
+                             "crossfade_s": crossfade_s if transition == "crossfade" else 0.0,
                              "mask_path": f.mask_path})
-    return {"fps": fps, "segments": segments,
-            "ffmpeg_note": "render with ffmpeg xfade chain or zoompan per segment; "
-                           "smooth camera motion between poses comes from Atlas/HY novel-view generation, not from crossfades"}
+    return {"fps": fps, "transition": transition, "segments": segments,
+            "ffmpeg_note": "HARD CUTS only for reconstruction input: xfade "
+                           "ghost frames corrupt WorldMirror depth/pose "
+                           "estimation. Preferred input is the discrete "
+                           "frame folder; crossfade is review-only. Smooth "
+                           "camera motion comes from Atlas/HY novel-view "
+                           "generation, not from transitions."}
 
 def atlas_payload(chunks, frames_by_id):
     return {"provider": "world_labs_atlas",
@@ -25,10 +31,15 @@ def atlas_payload(chunks, frames_by_id):
                         "images": [frames_by_id[f].path for f in c["frames"]]} for c in chunks],
             "cost_note": "Dec 2026 reports: draft splat ~$0.50, refined ~$5, 1000 credits=$1; verify live rate card, set spend cap, free-tier outputs non-commercial"}
 
-def hyworld_payload(chunks, clip_path="aligned_clip.mp4"):
+def hyworld_payload(chunks, clip_path="aligned_clip.mp4",
+                    discrete_frames_dir="discrete_frames"):
     return {"provider": "tencent_hy_world_2.0",
             "route": "WorldMirror 2.0 (photos/video -> depth/normals/poses/pointcloud/3DGS)",
-            "input_clip": clip_path,
+            "preferred_input": "discrete_frames (photos, no transitions)",
+            "input_discrete_frames_dir": discrete_frames_dir,
+            "input_clip_hard_cut_only": clip_path,
+            "warning": "never feed a crossfaded clip: alpha-blended ghost "
+                       "frames corrupt depth and camera-pose estimation",
             "chunks": [c["chunk_id"] for c in chunks],
             "licence_note": "Tencent Community License: excludes EU/UK/South Korea, >1M MAU separate licence, no training other AI; world-gen 4+ GPUs, WorldMirror single GPU"}
 
