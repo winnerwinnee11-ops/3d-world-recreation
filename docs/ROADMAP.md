@@ -27,3 +27,7 @@ Next (unchecked milestones — no claim without inspected output):
    (500-800k splats, movement + screenshot gate).
 5. Repo description/topics (docs/REPO-METADATA.md, web UI/gh CLI).
 6. Agent wrapper: one command, stage reports, spend/quota gates, resume.
+
+- [x] Lyra 2.0 flow: spatial order + gaps + expansion plan +
+      provenance (docs/LYRA-FLOW.md)
+- [ ] Lyra execution H100-class + re-anchor validation proof

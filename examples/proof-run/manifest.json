@@ -562,16 +562,16 @@
     {
       "chunk_id": "world_00",
       "frames": [
-        "frame_016",
-        "frame_017",
-        "frame_018",
         "frame_019",
-        "frame_020",
-        "frame_021",
-        "frame_022",
-        "frame_023",
-        "frame_024",
+        "frame_018",
+        "frame_017",
+        "frame_016",
         "frame_025",
+        "frame_024",
+        "frame_023",
+        "frame_022",
+        "frame_021",
+        "frame_020",
         "frame_027",
         "frame_028",
         "frame_029"
@@ -583,6 +583,51 @@
           "note": "zero/low overlap: connection is authored, not reconstructed"
         }
       ],
+      "spatial_order": [
+        "frame_019",
+        "frame_018",
+        "frame_017",
+        "frame_016",
+        "frame_025",
+        "frame_024",
+        "frame_023",
+        "frame_022",
+        "frame_021",
+        "frame_020",
+        "frame_027",
+        "frame_028",
+        "frame_029"
+      ],
+      "spatial_order_method": "overlap_graph_traversal(ncc_or_measured_edges)",
+      "spatial_step_overlaps": [
+        0.8471,
+        0.8478,
+        0.8532,
+        0.6556,
+        0.7621,
+        0.7225,
+        0.8496,
+        0.8514,
+        0.8523,
+        0.6128,
+        0.7665,
+        0.7669
+      ],
+      "provenance": {
+        "frame_016": "measured_anchor",
+        "frame_017": "measured_anchor",
+        "frame_018": "measured_anchor",
+        "frame_019": "measured_anchor",
+        "frame_020": "measured_anchor",
+        "frame_021": "measured_anchor",
+        "frame_022": "measured_anchor",
+        "frame_023": "measured_anchor",
+        "frame_024": "measured_anchor",
+        "frame_025": "measured_anchor",
+        "frame_027": "measured_anchor",
+        "frame_028": "measured_anchor",
+        "frame_029": "measured_anchor"
+      },
       "geometry_groups": [
         "16:9|unknown"
       ]
@@ -590,17 +635,50 @@
     {
       "chunk_id": "world_01",
       "frames": [
-        "frame_002",
-        "frame_003",
-        "frame_004",
         "frame_005",
-        "frame_006",
-        "frame_007",
         "frame_008",
         "frame_009",
-        "frame_015"
+        "frame_015",
+        "frame_004",
+        "frame_003",
+        "frame_002",
+        "frame_007",
+        "frame_006"
       ],
       "portal_to": [],
+      "spatial_order": [
+        "frame_005",
+        "frame_008",
+        "frame_009",
+        "frame_015",
+        "frame_004",
+        "frame_003",
+        "frame_002",
+        "frame_007",
+        "frame_006"
+      ],
+      "spatial_order_method": "overlap_graph_traversal(ncc_or_measured_edges)",
+      "spatial_step_overlaps": [
+        0.7392,
+        0.6962,
+        0.6683,
+        0.7207,
+        0.6946,
+        0.7178,
+        0.6651,
+        0.7071
+      ],
+      "provenance": {
+        "frame_002": "measured_anchor",
+        "frame_003": "measured_anchor",
+        "frame_004": "measured_anchor",
+        "frame_005": "measured_anchor",
+        "frame_006": "measured_anchor",
+        "frame_007": "measured_anchor",
+        "frame_008": "measured_anchor",
+        "frame_009": "measured_anchor",
+        "frame_015": "measured_anchor"
+      },
       "geometry_groups": [
         "16:9|unknown"
       ]
@@ -1997,6 +2075,86 @@
       "method": "ncc_shift_search"
     }
   ],
+  "coverage_gaps": [
+    {
+      "gap_id": "gap_00",
+      "type": "disconnected_chunks",
+      "chunk_id": "world_00",
+      "to_chunk_id": "world_01",
+      "from_anchor": "frame_029",
+      "to_anchor": "frame_005",
+      "note": "zero/low measured overlap: portal or generative bridge only; never claim reconstructed connection"
+    },
+    {
+      "gap_id": "gap_01",
+      "type": "coverage_unknown_no_poses",
+      "chunk_id": null,
+      "from_anchor": null,
+      "to_anchor": null,
+      "note": "no Pi3/VGGT/COLMAP poses: viewing-direction coverage (which walls were never seen) cannot be assessed from overlap alone"
+    }
+  ],
+  "lyra_expansion_plan": {
+    "provider": "nvidia_lyra_2.0",
+    "facts": {
+      "name": "NVIDIA Lyra 2.0 (Explorable Generative 3D Worlds)",
+      "repo": "https://github.com/nv-tlabs/lyra/tree/main/Lyra-2",
+      "weights": "nvidia/Lyra-2.0 (Hugging Face)",
+      "paper": "arXiv:2604.13036 (2026-04-14)",
+      "code_licence": "Apache-2.0 (reported; verify in repo)",
+      "weights_licence": "NVIDIA Internal Scientific Research and Development Model License \u2014 research/R&D only, NO distribution/deployment/production/sale",
+      "api": "none hosted; self-hosted inference code + interactive GUI, no managed endpoint",
+      "input": "single image 480x832 + camera trajectory (recommended 81 frames) + optional text prompt",
+      "output": "camera-controlled video -> feed-forward 3DGS .ply and surface mesh",
+      "backbone": "Wan 2.1 14B video diffusion",
+      "hardware": "Linux + NVIDIA Ampere/Hopper/Blackwell; tested H100/GB200; ~80GB VRAM class for full model (secondary reports), NOT Kaggle T4 (16GB)",
+      "memory_mechanism": "per-frame 3D geometry (depth + downsampled point cloud) used for information routing: retrieve history frames by visibility, warp canonical coordinates for dense correspondence; NOT one merged global point-cloud cache, and appearance comes from the generative prior, not from rendering reprojected points"
+    },
+    "jobs": [
+      {
+        "job_id": "lyra_00",
+        "gap_id": "gap_00",
+        "gap_type": "disconnected_chunks",
+        "seed_anchor": "frame_029",
+        "seed_path": "examples/proof-run/frames/frame_00034.jpg",
+        "seed_provenance": "measured_anchor",
+        "target_anchor": "frame_005",
+        "target_path": "examples/proof-run/frames/frame_00006.jpg",
+        "input_spec": "resize/crop seed to 480x832; camera trajectory 81 frames toward gap ending at target anchor pose",
+        "output_provenance": "generative_continuation",
+        "reanchor_gate": "generated final view must match target anchor (overlap/pose check) or the bridge is rejected and gap stays a portal",
+        "licence_gate": "NVIDIA Internal Scientific Research and Development Model License \u2014 research/R&D only, NO distribution/deployment/production/sale",
+        "hardware_gate": "Linux + NVIDIA Ampere/Hopper/Blackwell; tested H100/GB200; ~80GB VRAM class for full model (secondary reports), NOT Kaggle T4 (16GB)"
+      }
+    ],
+    "provenance_rule": "real movie keyframes = measured_anchor; every Lyra-generated frame/view = generative_continuation in manifest, forever; generated views never count as measured overlap or registration evidence",
+    "fusion": "export combined .ply (Lyra feed-forward 3DGS) or ordered image+pose set -> Atlas posedImages2Splats; compress SuperSplat/splat-transform -> .spz/.sog; Spark viewer phone budget 500-800k splats"
+  },
+  "provenance": {
+    "frame_016": "measured_anchor",
+    "frame_017": "measured_anchor",
+    "frame_018": "measured_anchor",
+    "frame_019": "measured_anchor",
+    "frame_020": "measured_anchor",
+    "frame_021": "measured_anchor",
+    "frame_022": "measured_anchor",
+    "frame_023": "measured_anchor",
+    "frame_024": "measured_anchor",
+    "frame_025": "measured_anchor",
+    "frame_027": "measured_anchor",
+    "frame_028": "measured_anchor",
+    "frame_029": "measured_anchor",
+    "frame_002": "measured_anchor",
+    "frame_003": "measured_anchor",
+    "frame_004": "measured_anchor",
+    "frame_005": "measured_anchor",
+    "frame_006": "measured_anchor",
+    "frame_007": "measured_anchor",
+    "frame_008": "measured_anchor",
+    "frame_009": "measured_anchor",
+    "frame_015": "measured_anchor",
+    "lyra_00": "generative_continuation"
+  },
   "gates": {
     "shot_method": "histogram_fallback(pyscenedetect_not_installed)",
     "shots_detected": 6,
@@ -2052,6 +2210,9 @@
       ]
     },
     "discrete_frames": 22,
+    "target_windows": null,
+    "expansion": "lyra2-plan",
+    "coverage_gaps_found": 2,
     "adapter_status": {
       "qwen2.5-vl": false,
       "florence2": false,
@@ -2059,6 +2220,7 @@
       "mapanything": false,
       "vggt": false,
       "depth-anything-3": false,
+      "lyra2": false,
       "viewcrafter": false
     }
   },

@@ -21,6 +21,10 @@ def main():
                    choices=["heuristic","qwen2.5-vl","florence2"])
     r.add_argument("--aligner", default="ncc",
                    choices=["ncc","pi3","mapanything","vggt"])
+    r.add_argument("--expansion", default="lyra2-plan",
+                   choices=["none","lyra2-plan","lyra2"],
+                   help="lyra2-plan = spatial gaps + Lyra jobs (no run); "
+                        "lyra2 = execute (hard gate: H100-class, research licence)")
     r.add_argument("--no-crop", action="store_true",
                    help="skip cropdetect letterbox stripping")
     # Stage 0: movie research -> world plan -> target clips -> aligned clip
@@ -85,7 +89,8 @@ def main():
     else:
         man = run_real(args.movie, args.out, rights=args.rights, fps=args.fps,
                        transition=args.transition, classifier=args.classifier,
-                       aligner=args.aligner, crop_letterbox=not args.no_crop)
+                       aligner=args.aligner, crop_letterbox=not args.no_crop,
+                       expansion=args.expansion)
     print(json.dumps({"out": args.out,
                       "chunks": [c["chunk_id"]+":"+str(len(c["frames"])) for c in man["chunks"]],
                       "selected": man["selected_frame_ids"], "gates": man["gates"]}, indent=2))

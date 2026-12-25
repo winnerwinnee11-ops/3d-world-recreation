@@ -10,16 +10,16 @@
     {
       "chunk_id": "world_00",
       "images": [
-        "examples/proof-run/frames/frame_00021.jpg",
-        "examples/proof-run/frames/frame_00022.jpg",
-        "examples/proof-run/frames/frame_00023.jpg",
         "examples/proof-run/frames/frame_00024.jpg",
-        "examples/proof-run/frames/frame_00025.jpg",
-        "examples/proof-run/frames/frame_00026.jpg",
-        "examples/proof-run/frames/frame_00027.jpg",
-        "examples/proof-run/frames/frame_00028.jpg",
-        "examples/proof-run/frames/frame_00029.jpg",
+        "examples/proof-run/frames/frame_00023.jpg",
+        "examples/proof-run/frames/frame_00022.jpg",
+        "examples/proof-run/frames/frame_00021.jpg",
         "examples/proof-run/frames/frame_00030.jpg",
+        "examples/proof-run/frames/frame_00029.jpg",
+        "examples/proof-run/frames/frame_00028.jpg",
+        "examples/proof-run/frames/frame_00027.jpg",
+        "examples/proof-run/frames/frame_00026.jpg",
+        "examples/proof-run/frames/frame_00025.jpg",
         "examples/proof-run/frames/frame_00032.jpg",
         "examples/proof-run/frames/frame_00033.jpg",
         "examples/proof-run/frames/frame_00034.jpg"
@@ -28,15 +28,15 @@
     {
       "chunk_id": "world_01",
       "images": [
-        "examples/proof-run/frames/frame_00003.jpg",
-        "examples/proof-run/frames/frame_00004.jpg",
-        "examples/proof-run/frames/frame_00005.jpg",
         "examples/proof-run/frames/frame_00006.jpg",
-        "examples/proof-run/frames/frame_00007.jpg",
-        "examples/proof-run/frames/frame_00008.jpg",
         "examples/proof-run/frames/frame_00009.jpg",
         "examples/proof-run/frames/frame_00010.jpg",
-        "examples/proof-run/frames/frame_00016.jpg"
+        "examples/proof-run/frames/frame_00016.jpg",
+        "examples/proof-run/frames/frame_00005.jpg",
+        "examples/proof-run/frames/frame_00004.jpg",
+        "examples/proof-run/frames/frame_00003.jpg",
+        "examples/proof-run/frames/frame_00008.jpg",
+        "examples/proof-run/frames/frame_00007.jpg"
       ]
     }
   ],

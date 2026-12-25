@@ -1,0 +1,59 @@
+{
+  "provider": "nvidia_lyra_2.0",
+  "execution": "not_run_plan_only",
+  "gaps": [
+    {
+      "gap_id": "gap_00",
+      "type": "disconnected_chunks",
+      "chunk_id": "world_00",
+      "to_chunk_id": "world_01",
+      "from_anchor": "frame_029",
+      "to_anchor": "frame_005",
+      "note": "zero/low measured overlap: portal or generative bridge only; never claim reconstructed connection"
+    },
+    {
+      "gap_id": "gap_01",
+      "type": "coverage_unknown_no_poses",
+      "chunk_id": null,
+      "from_anchor": null,
+      "to_anchor": null,
+      "note": "no Pi3/VGGT/COLMAP poses: viewing-direction coverage (which walls were never seen) cannot be assessed from overlap alone"
+    }
+  ],
+  "expansion_plan": {
+    "provider": "nvidia_lyra_2.0",
+    "facts": {
+      "name": "NVIDIA Lyra 2.0 (Explorable Generative 3D Worlds)",
+      "repo": "https://github.com/nv-tlabs/lyra/tree/main/Lyra-2",
+      "weights": "nvidia/Lyra-2.0 (Hugging Face)",
+      "paper": "arXiv:2604.13036 (2026-04-14)",
+      "code_licence": "Apache-2.0 (reported; verify in repo)",
+      "weights_licence": "NVIDIA Internal Scientific Research and Development Model License \u2014 research/R&D only, NO distribution/deployment/production/sale",
+      "api": "none hosted; self-hosted inference code + interactive GUI, no managed endpoint",
+      "input": "single image 480x832 + camera trajectory (recommended 81 frames) + optional text prompt",
+      "output": "camera-controlled video -> feed-forward 3DGS .ply and surface mesh",
+      "backbone": "Wan 2.1 14B video diffusion",
+      "hardware": "Linux + NVIDIA Ampere/Hopper/Blackwell; tested H100/GB200; ~80GB VRAM class for full model (secondary reports), NOT Kaggle T4 (16GB)",
+      "memory_mechanism": "per-frame 3D geometry (depth + downsampled point cloud) used for information routing: retrieve history frames by visibility, warp canonical coordinates for dense correspondence; NOT one merged global point-cloud cache, and appearance comes from the generative prior, not from rendering reprojected points"
+    },
+    "jobs": [
+      {
+        "job_id": "lyra_00",
+        "gap_id": "gap_00",
+        "gap_type": "disconnected_chunks",
+        "seed_anchor": "frame_029",
+        "seed_path": "examples/proof-run/frames/frame_00034.jpg",
+        "seed_provenance": "measured_anchor",
+        "target_anchor": "frame_005",
+        "target_path": "examples/proof-run/frames/frame_00006.jpg",
+        "input_spec": "resize/crop seed to 480x832; camera trajectory 81 frames toward gap ending at target anchor pose",
+        "output_provenance": "generative_continuation",
+        "reanchor_gate": "generated final view must match target anchor (overlap/pose check) or the bridge is rejected and gap stays a portal",
+        "licence_gate": "NVIDIA Internal Scientific Research and Development Model License \u2014 research/R&D only, NO distribution/deployment/production/sale",
+        "hardware_gate": "Linux + NVIDIA Ampere/Hopper/Blackwell; tested H100/GB200; ~80GB VRAM class for full model (secondary reports), NOT Kaggle T4 (16GB)"
+      }
+    ],
+    "provenance_rule": "real movie keyframes = measured_anchor; every Lyra-generated frame/view = generative_continuation in manifest, forever; generated views never count as measured overlap or registration evidence",
+    "fusion": "export combined .ply (Lyra feed-forward 3DGS) or ordered image+pose set -> Atlas posedImages2Splats; compress SuperSplat/splat-transform -> .spz/.sog; Spark viewer phone budget 500-800k splats"
+  }
+}

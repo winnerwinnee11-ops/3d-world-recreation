@@ -46,3 +46,10 @@ def hyworld_payload(chunks, clip_path="aligned_clip.mp4",
 def write_json(path, obj):
     p = pathlib.Path(path); p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(obj, indent=2)); return str(p)
+
+
+def lyra_payload(expansion_plan, gaps):
+    """Lyra 2.0 expansion payload: plan + gates, no execution claim."""
+    return {"provider": "nvidia_lyra_2.0",
+            "execution": "not_run_plan_only",
+            "gaps": gaps, "expansion_plan": expansion_plan}

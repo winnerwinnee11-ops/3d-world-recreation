@@ -165,3 +165,44 @@ class TestMovieAgent(unittest.TestCase):
                 self.assertTrue((td/"out"/name).exists(), name)
             # unconfirmed windows are labelled, never claimed measured
             self.assertIn("unconfirmed", result["target_clips"][0]["method"])
+
+class TestSpatialLyraFlow(unittest.TestCase):
+    def _frames(self):
+        from world_recreation.models import Keyframe
+        return {f"f{i}": Keyframe(f"f{i}", f"shot_{i//2}", float(i*10),
+                path=f"frames/f{i}.jpg", sharpness=400) for i in range(4)}
+    def test_spatial_order_pose_and_overlap(self):
+        from world_recreation.models import AlignmentEdge
+        from world_recreation.spatial import order_spatially
+        poses={f"f{i}":{"position":[float(i),0,0],"direction":[0,0,1]} for i in range(4)}
+        order,method,_=order_spatially(["f3","f1","f0","f2"],[],poses=poses)
+        self.assertEqual(method,"pose_nearest_neighbour")
+        self.assertEqual(len(order),4)
+        edges=[AlignmentEdge("f0","f1",0.9),AlignmentEdge("f1","f2",0.25),
+               AlignmentEdge("f2","f3",0.9),AlignmentEdge("f0","f3",0.05)]
+        order,method,steps=order_spatially(["f0","f1","f2","f3"],edges)
+        self.assertIn("overlap_graph",method); self.assertEqual(set(order),{"f0","f1","f2","f3"})
+    def test_gaps_provenance_and_lyra_plan(self):
+        from world_recreation.models import AlignmentEdge
+        from world_recreation.spatial import enrich_chunks_spatial, MEASURED_ANCHOR, GENERATIVE_CONTINUATION
+        frames=self._frames()
+        chunks=[{"chunk_id":"world_00","frames":["f0","f1","f2","f3"],"portal_to":[]},
+                {"chunk_id":"world_01","frames":["f0"],"portal_to":[]}]
+        edges=[AlignmentEdge("f0","f1",0.9),AlignmentEdge("f1","f2",0.25),AlignmentEdge("f2","f3",0.9)]
+        gaps,plan,prov=enrich_chunks_spatial(chunks,edges,frames,orphans=["f9"])
+        types={g["type"] for g in gaps}
+        self.assertIn("weak_link_bridge",types)
+        self.assertIn("disconnected_chunks",types)
+        self.assertIn("coverage_unknown_no_poses",types)
+        self.assertTrue(all(v==MEASURED_ANCHOR for k,v in prov.items() if k.startswith("f")))
+        self.assertTrue(any(v==GENERATIVE_CONTINUATION for v in prov.values()))
+        self.assertTrue(plan["jobs"])
+        self.assertIn("Research",plan["facts"]["weights_licence"])
+        for j in plan["jobs"]:
+            self.assertEqual(j["output_provenance"],GENERATIVE_CONTINUATION)
+            self.assertEqual(j["seed_provenance"],MEASURED_ANCHOR)
+    def test_lyra_adapter_hard_gate(self):
+        from world_recreation import adapters
+        self.assertIn("lyra2",adapters.ADAPTERS)
+        with self.assertRaises(adapters.AdapterUnavailable):
+            adapters.expand_lyra2({})

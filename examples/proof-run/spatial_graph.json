@@ -1,0 +1,106 @@
+{
+  "chunks": [
+    {
+      "chunk_id": "world_00",
+      "spatial_order": [
+        "frame_019",
+        "frame_018",
+        "frame_017",
+        "frame_016",
+        "frame_025",
+        "frame_024",
+        "frame_023",
+        "frame_022",
+        "frame_021",
+        "frame_020",
+        "frame_027",
+        "frame_028",
+        "frame_029"
+      ],
+      "method": "overlap_graph_traversal(ncc_or_measured_edges)",
+      "step_overlaps": [
+        0.8471,
+        0.8478,
+        0.8532,
+        0.6556,
+        0.7621,
+        0.7225,
+        0.8496,
+        0.8514,
+        0.8523,
+        0.6128,
+        0.7665,
+        0.7669
+      ]
+    },
+    {
+      "chunk_id": "world_01",
+      "spatial_order": [
+        "frame_005",
+        "frame_008",
+        "frame_009",
+        "frame_015",
+        "frame_004",
+        "frame_003",
+        "frame_002",
+        "frame_007",
+        "frame_006"
+      ],
+      "method": "overlap_graph_traversal(ncc_or_measured_edges)",
+      "step_overlaps": [
+        0.7392,
+        0.6962,
+        0.6683,
+        0.7207,
+        0.6946,
+        0.7178,
+        0.6651,
+        0.7071
+      ]
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "gap_id": "gap_00",
+      "type": "disconnected_chunks",
+      "chunk_id": "world_00",
+      "to_chunk_id": "world_01",
+      "from_anchor": "frame_029",
+      "to_anchor": "frame_005",
+      "note": "zero/low measured overlap: portal or generative bridge only; never claim reconstructed connection"
+    },
+    {
+      "gap_id": "gap_01",
+      "type": "coverage_unknown_no_poses",
+      "chunk_id": null,
+      "from_anchor": null,
+      "to_anchor": null,
+      "note": "no Pi3/VGGT/COLMAP poses: viewing-direction coverage (which walls were never seen) cannot be assessed from overlap alone"
+    }
+  ],
+  "provenance": {
+    "frame_016": "measured_anchor",
+    "frame_017": "measured_anchor",
+    "frame_018": "measured_anchor",
+    "frame_019": "measured_anchor",
+    "frame_020": "measured_anchor",
+    "frame_021": "measured_anchor",
+    "frame_022": "measured_anchor",
+    "frame_023": "measured_anchor",
+    "frame_024": "measured_anchor",
+    "frame_025": "measured_anchor",
+    "frame_027": "measured_anchor",
+    "frame_028": "measured_anchor",
+    "frame_029": "measured_anchor",
+    "frame_002": "measured_anchor",
+    "frame_003": "measured_anchor",
+    "frame_004": "measured_anchor",
+    "frame_005": "measured_anchor",
+    "frame_006": "measured_anchor",
+    "frame_007": "measured_anchor",
+    "frame_008": "measured_anchor",
+    "frame_009": "measured_anchor",
+    "frame_015": "measured_anchor",
+    "lyra_00": "generative_continuation"
+  }
+}

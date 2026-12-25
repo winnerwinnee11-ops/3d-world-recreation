@@ -46,7 +46,15 @@ movie title + file (legally owned copy, private research)
                                 review-only, never reconstruction input)
      + discrete frame folder + masks + poses manifest (preferred
        Atlas/HY-World input; Atlas takes images, NOT video uploads)
+  → 9b. spatial ordering + gaps order by spatial continuity (not
+                                timestamp); detect blind spots
+                                (spatial.py, docs/LYRA-FLOW.md)
+  → 9c. Lyra 2.0 expansion      optional generative bridge per gap,
+                                seed=real anchor, re-anchor+validate;
+                                provenance measured_anchor vs
+                                generative_continuation forever
   → 10. world generation        Atlas posedImages2Splats / HY WorldMirror 2.0
+                                / Lyra 2.0 .ply (research licence only)
   → 11. navigable output        SuperSplat clean -> .sog (~15-20x < PLY)
                                 / .spz (~10x) via splat-transform, Spark
                                 viewer, phone budget 500–800k splats
@@ -94,6 +102,7 @@ movie title + file (legally owned copy, private research)
 | Depth Anything 3 / ViewCrafter | Single-view gap filling between partially overlapping cuts | DA3 Apache-2.0 checkpoints (SMALL/BASE/METRIC/MONO), LARGE/GIANT CC BY-NC; ViewCrafter Apache-2.0 code, backbone weights check separately | **Generative only** — labelled fill, never measured overlap |
 | SuperSplat + splat-transform | Clean/crop splats, compress PLY -> .sog/.spz for mobile web | MIT (PlayCanvas); SPZ Niantic MIT | **Use** at packaging stage (see ARCHITECTURE) |
 | World Labs Atlas | Posed images → novel views / SPZ-PLY splats / GLB+colliders; Viewfinder/Chisel | Paid API, 1,000 credits = $1; draft splat ~$0.50, refined ~$5, mesh ~$0.50 (Dec 2026 reports; verify live rate card). Free-tier outputs non-commercial | **Primary hosted route.** Images in, splat/mesh out |
+| NVIDIA Lyra 2.0 | Single image + 81-frame trajectory → consistent walkthrough video → 3DGS .ply/mesh; per-frame geometry memory for information routing | Code Apache-2.0 (reported, verify); **weights NVIDIA Internal Scientific R&D License: research only, no deploy/production/sale**; no hosted API; Wan-14B, H100/GB200 class (~80GB reports), NOT T4 | **Optional expansion adapter** (`--expansion lyra2-plan\|lyra2`), hard-gated; multi-anchor re-anchoring is our orchestration, not a Lyra API. See docs/LYRA-FLOW.md |
 | Tencent HY-World 2.0 | WorldMirror 2.0 photos/video → depth/normals/poses/point cloud/3DGS; HY-Pano-2 + WorldNav + WorldStereo-2 panorama → navigable world | Tencent Community License: **excludes EU/UK/South Korea**, >1M MAU needs separate licence, no training other AI. World-gen wants 4+ GPUs; WorldMirror single-GPU | **Primary self-host route** (India is in territory). Not OSI open source |
 
 ## Architecture
@@ -129,7 +138,7 @@ PYTHONPATH=src python3 -m world_recreation.cli run <movie.mp4> --out out/<name> 
 # FULL movie agent: research -> world plan -> target clips -> aligned clip
 PYTHONPATH=src python3 -m world_recreation.cli agent "Russian Ark" <movie.mp4> --year 2002 --out out/russian-ark --rights private_research_owned_copy
 PYTHONPATH=src python3 -m world_recreation.cli research "Russian Ark" --year 2002 --out research.json
-PYTHONPATH=src python3 -m unittest discover -s tests -v   # 11/11 pass
+PYTHONPATH=src python3 -m unittest discover -s tests -v   # 14/14 pass
 ```
 
 Needs: ffmpeg/ffprobe, Python 3.10+, numpy, Pillow. Heavy research
@@ -177,7 +186,7 @@ Moving actor throughout. Pipeline result vs ground truth:
   `examples/russian-ark/agent-proof/` (research/plan/target clips/
   aligned clip/payloads; windows labelled unconfirmed). No copyrighted
   footage downloaded or processed.
-- Tests: **11/11 pass**, including agent end-to-end, synthetic end-to-end, letterbox
+- Tests: **14/14 pass**, including agent end-to-end, synthetic end-to-end, letterbox
   cropdetect strip, hard-cut default, geometry grouping, adapter
   hard gates.
 
@@ -210,6 +219,11 @@ local workspace and can be added via web upload if wanted.
       (docs/MOVIE-AGENT.md; Russian Ark fixture + synthetic proof)
 - [x] ffmpeg keyframes + sharpness + dedup on real video file,
       contact sheet inspected (PySceneDetect/CLIP adapters optional)
+- [x] Spatial ordering + gap detection + Lyra 2.0 expansion plan
+      with measured_anchor/generative_continuation provenance
+      (docs/LYRA-FLOW.md; proof: 2 gaps, 1 Lyra job, plan only)
+- [ ] Lyra 2.0 execution on H100-class box, re-anchor validation
+      (research licence; not T4)
 - [ ] Pi3/MapAnything/VGGT alignment on one location's disjoint shots,
       overlap graph report (real footage, GPU)
 - [ ] Repo description/topics set (plan: docs/REPO-METADATA.md;

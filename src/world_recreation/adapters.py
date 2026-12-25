@@ -46,6 +46,9 @@ ADAPTERS = {
     "depth-anything-3": {"stage": "gapfill", "model": "depth-anything/DA3METRIC-LARGE",
                          "licence": "Apache-2.0 for SMALL/BASE/METRIC-LARGE/MONO-LARGE; LARGE/GIANT CC BY-NC",
                          "needs": ["torch"]},
+    "lyra2": {"stage": "expansion", "model": "nvidia/Lyra-2.0",
+              "licence": "code Apache-2.0 (reported); WEIGHTS NVIDIA Internal Scientific Research and Development License: research/R&D only, no distribution/deployment/production/sale",
+              "needs": ["torch", "lyra2"]},
     "viewcrafter": {"stage": "gapfill", "model": "Drexubery/ViewCrafter",
                     "licence": "Apache-2.0 code; diffusion backbone weights licence must be checked separately",
                     "needs": ["torch"]},
@@ -112,3 +115,19 @@ def gapfill_plan(chunk, backend="depth-anything-3"):
             "label": "generative_fill_not_measured",
             "note": "synthesised viewpoints must never be counted as "
                     "measured overlap edges or registration evidence"}
+
+
+def expand_lyra2(job):
+    """Lyra 2.0 generative expansion for one gap job (spatial.py plan).
+    Hard gate: Lyra 2.0 is self-hosted (no API), Wan-14B, H100/GB200
+    class (~80GB VRAM reports), Linux/CUDA — it does NOT run on Kaggle
+    T4 or this box. Seeds from ONE 480x832 anchor image + 81-frame
+    trajectory; output frames are generative_continuation, never
+    measured anchors. Re-anchor validation against the target anchor
+    is mandatory before fusion (see spatial.lyra_expansion_plan)."""
+    require("lyra2")
+    raise AdapterUnavailable(
+        "lyra2 packages present but inference not wired here; run on "
+        "H100-class Linux box, seed job['seed_path'] at 480x832 with "
+        "an 81-frame trajectory, export .ply, validate re-anchor, "
+        "tag every generated view generative_continuation.")

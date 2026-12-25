@@ -69,3 +69,11 @@ Design + proof: docs/MOVIE-AGENT.md.
 
 Rights -> shot purity -> sharpness -> dynamic area -> dedup diversity ->
 overlap >=0.20 per accepted edge -> chunk >=3 views -> render inspection.
+
+## Lyra 2.0 continuous-world expansion
+
+Spatial ordering, gap detection, per-gap Lyra jobs, provenance
+(`measured_anchor` vs `generative_continuation`): see
+`docs/LYRA-FLOW.md`. Execution hard-gated (`--expansion lyra2`);
+default `lyra2-plan` writes `lyra_payload.json` +
+`spatial_graph.json` only.

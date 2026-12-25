@@ -5,7 +5,8 @@ from .keyframes import sharpness_gate
 from .dedup import dedup
 from .mask import NoOpMasker
 from .align import build_chunks, mock_edges
-from .export import clip_plan, atlas_payload, hyworld_payload, write_json
+from .export import clip_plan, atlas_payload, hyworld_payload, lyra_payload, write_json
+from .spatial import enrich_chunks_spatial
 import pathlib
 
 def mock_movie():
@@ -34,7 +35,9 @@ def run(shots, frames, out_dir, rights="private_research_owned_copy"):
     frames = sharpness_gate(frames)
     selected = dedup(frames)
     by_id = {f.frame_id: f for f in selected}
-    chunks, orphans, accepted, rejected = build_chunks(list(by_id), mock_edges(selected))
+    _edges = mock_edges(selected)
+    chunks, orphans, accepted, rejected = build_chunks(list(by_id), _edges)
+    gaps, expansion, prov = enrich_chunks_spatial(chunks, _edges, by_id, orphans)
     gates = {"shot_purity": True,
              "sharpness_floor": all(f.sharpness >= 80 for f in selected),
              "alignment_overlap_min": 0.20,
@@ -48,6 +51,8 @@ def run(shots, frames, out_dir, rights="private_research_owned_copy"):
                 "chunks": chunks, "orphan_frames": orphans,
                 "edges_accepted": [to_dict(e) for e in accepted],
                 "edges_rejected_low_overlap": [to_dict(e) for e in rejected],
+                "coverage_gaps": gaps, "lyra_expansion_plan": expansion,
+                "provenance": prov,
                 "gates": gates,
                 "honesty": "chunks are reconstructed only where overlap edges pass; "
                            "portal connections and any Atlas/HY fill are generative, labelled as such"}
@@ -55,12 +60,14 @@ def run(shots, frames, out_dir, rights="private_research_owned_copy"):
     write_json(out/"aligned_clip_plan.json", clip_plan(chunks, by_id))
     write_json(out/"atlas_payload.json", atlas_payload(chunks, by_id))
     write_json(out/"hyworld_payload.json", hyworld_payload(chunks))
+    write_json(out/"lyra_payload.json", lyra_payload(expansion, gaps))
     return manifest
 
 def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
              min_sharpness=60.0, similarity_ceiling=0.97, max_frames=64,
              transition="hard_cut", classifier="heuristic",
-             aligner="ncc", crop_letterbox=True, target_windows=None):
+             aligner="ncc", crop_letterbox=True, target_windows=None,
+             expansion="lyra2-plan"):
     """Real end-to-end run on an actual video file.
     Optional adapters (classifier=qwen2.5-vl|florence2,
     aligner=pi3|mapanything|vggt) are hard gates: explicitly
@@ -76,6 +83,10 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
         adapters.align_feedforward([], backend=aligner)  # hard gate
     if classifier != "heuristic":
         adapters.require(classifier)  # hard gate before any work
+    if expansion == "lyra2":
+        adapters.expand_lyra2({})  # hard gate: H100-class, research licence
+    elif expansion not in ("none", "lyra2-plan"):
+        raise ValueError(f"unknown expansion {expansion!r}")
     out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     try:
         from .shots import detect_shots_pyscenedetect
@@ -137,8 +148,10 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
                                        media.measured_overlap(a.path, b.path),
                                        "ncc_shift_search"))
     chunks, orphans, accepted, rejected = build_chunks(list(by_id), edges)
-    for c in chunks:  # order frames by time inside chunk for the clip
-        c["frames"].sort(key=lambda fid: by_id[fid].timestamp_s)
+    gaps, expansion_plan, prov = enrich_chunks_spatial(
+        chunks, edges, by_id, orphans)
+    for c in chunks:  # clip follows SPATIAL continuity, not timestamp
+        c["frames"] = list(c["spatial_order"])
     geometry_groups = group_frames(selected)
     for c in chunks:
         c["geometry_groups"] = sorted({f"{aspect_bucket(by_id[f].width, by_id[f].height)}|{by_id[f].focal_group}" for f in c["frames"]})
@@ -169,6 +182,8 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
              "geometry_groups": geometry_groups,
              "discrete_frames": len(discrete_index),
              "target_windows": target_windows,
+             "expansion": expansion,
+             "coverage_gaps_found": len(gaps),
              "adapter_status": {n: adapters.adapter_status(n)["available"]
                                 for n in adapters.ADAPTERS}}
     manifest = {"movie": str(movie_path), "shots_kept": [to_dict(s) for s in kept_shots],
@@ -179,6 +194,8 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
                 "chunks": chunks, "orphan_frames": orphans,
                 "edges_accepted": [to_dict(e) for e in accepted],
                 "edges_rejected_low_overlap": [to_dict(e) for e in rejected],
+                "coverage_gaps": gaps, "lyra_expansion_plan": expansion_plan,
+                "provenance": prov,
                 "gates": gates,
                 "honesty": "overlap measured by NCC shift search (VGGT/MASt3R is the "
                            "research-grade adapter); chunks merge only on measured "
@@ -190,6 +207,14 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
     write_json(out/"hyworld_payload.json", hyworld_payload(
         chunks, discrete_frames_dir=str(out/"discrete_frames")))
     write_json(out/"discrete_frames_index.json", discrete_index)
+    write_json(out/"lyra_payload.json", lyra_payload(expansion_plan, gaps))
+    write_json(out/"spatial_graph.json",
+               {"chunks": [{"chunk_id": c["chunk_id"],
+                            "spatial_order": c["spatial_order"],
+                            "method": c["spatial_order_method"],
+                            "step_overlaps": c["spatial_step_overlaps"]}
+                           for c in chunks],
+                "coverage_gaps": gaps, "provenance": prov})
     return manifest
 
 
