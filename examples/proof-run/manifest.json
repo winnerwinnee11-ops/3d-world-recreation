@@ -1,0 +1,1882 @@
+{
+  "movie": "examples/synthetic-movie.mp4",
+  "shots_kept": [
+    {
+      "shot_id": "shot_0000",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null
+    },
+    {
+      "shot_id": "shot_0001",
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null
+    },
+    {
+      "shot_id": "shot_0003",
+      "start_s": 10.0,
+      "end_s": 14.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null
+    },
+    {
+      "shot_id": "shot_0004",
+      "start_s": 14.0,
+      "end_s": 17.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null
+    }
+  ],
+  "shots_dropped": [
+    [
+      "shot_0002",
+      "kind=dialogue dur=2.0"
+    ],
+    [
+      "shot_0005",
+      "kind=credits dur=2.0"
+    ]
+  ],
+  "frames": [
+    {
+      "frame_id": "frame_000",
+      "shot_id": "shot_0000",
+      "timestamp_s": 0.0,
+      "path": "examples/proof-run/frames/frame_00001.jpg",
+      "sharpness": 1101.1,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+    },
+    {
+      "frame_id": "frame_001",
+      "shot_id": "shot_0000",
+      "timestamp_s": 0.5,
+      "path": "examples/proof-run/frames/frame_00002.jpg",
+      "sharpness": 1121.7,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_001.png",
+      "dynamic_fraction": 0.0217,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+    },
+    {
+      "frame_id": "frame_002",
+      "shot_id": "shot_0000",
+      "timestamp_s": 1.0,
+      "path": "examples/proof-run/frames/frame_00003.jpg",
+      "sharpness": 1214.4,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_002.png",
+      "dynamic_fraction": 0.1022,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_003",
+      "shot_id": "shot_0000",
+      "timestamp_s": 1.5,
+      "path": "examples/proof-run/frames/frame_00004.jpg",
+      "sharpness": 1165.6,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_003.png",
+      "dynamic_fraction": 0.0501,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_004",
+      "shot_id": "shot_0000",
+      "timestamp_s": 2.0,
+      "path": "examples/proof-run/frames/frame_00005.jpg",
+      "sharpness": 1197.4,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_004.png",
+      "dynamic_fraction": 0.0728,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_005",
+      "shot_id": "shot_0000",
+      "timestamp_s": 2.5,
+      "path": "examples/proof-run/frames/frame_00006.jpg",
+      "sharpness": 1251.9,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_005.png",
+      "dynamic_fraction": 0.052,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_006",
+      "shot_id": "shot_0000",
+      "timestamp_s": 3.0,
+      "path": "examples/proof-run/frames/frame_00007.jpg",
+      "sharpness": 1231.1,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_006.png",
+      "dynamic_fraction": 0.0479,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_007",
+      "shot_id": "shot_0000",
+      "timestamp_s": 3.5,
+      "path": "examples/proof-run/frames/frame_00008.jpg",
+      "sharpness": 1166.4,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_007.png",
+      "dynamic_fraction": 0.0511,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_008",
+      "shot_id": "shot_0001",
+      "timestamp_s": 4.0,
+      "path": "examples/proof-run/frames/frame_00009.jpg",
+      "sharpness": 1209.2,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_009",
+      "shot_id": "shot_0001",
+      "timestamp_s": 4.5,
+      "path": "examples/proof-run/frames/frame_00010.jpg",
+      "sharpness": 1212.6,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_009.png",
+      "dynamic_fraction": 0.0728,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_010",
+      "shot_id": "shot_0001",
+      "timestamp_s": 5.0,
+      "path": "examples/proof-run/frames/frame_00011.jpg",
+      "sharpness": 1172.2,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_010.png",
+      "dynamic_fraction": 0.0711,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+    },
+    {
+      "frame_id": "frame_011",
+      "shot_id": "shot_0001",
+      "timestamp_s": 5.5,
+      "path": "examples/proof-run/frames/frame_00012.jpg",
+      "sharpness": 3.5,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_011.png",
+      "dynamic_fraction": 0.2612,
+      "selected": false,
+      "reject_reason": "blur sharpness=4<60"
+    },
+    {
+      "frame_id": "frame_012",
+      "shot_id": "shot_0001",
+      "timestamp_s": 6.0,
+      "path": "examples/proof-run/frames/frame_00013.jpg",
+      "sharpness": 4.4,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_012.png",
+      "dynamic_fraction": 0.0293,
+      "selected": false,
+      "reject_reason": "blur sharpness=4<60"
+    },
+    {
+      "frame_id": "frame_013",
+      "shot_id": "shot_0001",
+      "timestamp_s": 6.5,
+      "path": "examples/proof-run/frames/frame_00014.jpg",
+      "sharpness": 1178.9,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_013.png",
+      "dynamic_fraction": 0.273,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+    },
+    {
+      "frame_id": "frame_014",
+      "shot_id": "shot_0001",
+      "timestamp_s": 7.0,
+      "path": "examples/proof-run/frames/frame_00015.jpg",
+      "sharpness": 1140.6,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_014.png",
+      "dynamic_fraction": 0.0743,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+    },
+    {
+      "frame_id": "frame_015",
+      "shot_id": "shot_0001",
+      "timestamp_s": 7.5,
+      "path": "examples/proof-run/frames/frame_00016.jpg",
+      "sharpness": 1216.1,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_015.png",
+      "dynamic_fraction": 0.0792,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_016",
+      "shot_id": "shot_0003",
+      "timestamp_s": 10.0,
+      "path": "examples/proof-run/frames/frame_00021.jpg",
+      "sharpness": 994.5,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_017",
+      "shot_id": "shot_0003",
+      "timestamp_s": 10.5,
+      "path": "examples/proof-run/frames/frame_00022.jpg",
+      "sharpness": 945.3,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_017.png",
+      "dynamic_fraction": 0.043,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_018",
+      "shot_id": "shot_0003",
+      "timestamp_s": 11.0,
+      "path": "examples/proof-run/frames/frame_00023.jpg",
+      "sharpness": 1024.3,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_018.png",
+      "dynamic_fraction": 0.0624,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_019",
+      "shot_id": "shot_0003",
+      "timestamp_s": 11.5,
+      "path": "examples/proof-run/frames/frame_00024.jpg",
+      "sharpness": 1031.3,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_019.png",
+      "dynamic_fraction": 0.0633,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_020",
+      "shot_id": "shot_0003",
+      "timestamp_s": 12.0,
+      "path": "examples/proof-run/frames/frame_00025.jpg",
+      "sharpness": 940.0,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_020.png",
+      "dynamic_fraction": 0.0627,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_021",
+      "shot_id": "shot_0003",
+      "timestamp_s": 12.5,
+      "path": "examples/proof-run/frames/frame_00026.jpg",
+      "sharpness": 1003.0,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_021.png",
+      "dynamic_fraction": 0.0444,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_022",
+      "shot_id": "shot_0003",
+      "timestamp_s": 13.0,
+      "path": "examples/proof-run/frames/frame_00027.jpg",
+      "sharpness": 990.0,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_022.png",
+      "dynamic_fraction": 0.0594,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_023",
+      "shot_id": "shot_0003",
+      "timestamp_s": 13.5,
+      "path": "examples/proof-run/frames/frame_00028.jpg",
+      "sharpness": 923.6,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_023.png",
+      "dynamic_fraction": 0.0602,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_024",
+      "shot_id": "shot_0004",
+      "timestamp_s": 14.0,
+      "path": "examples/proof-run/frames/frame_00029.jpg",
+      "sharpness": 947.8,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_025",
+      "shot_id": "shot_0004",
+      "timestamp_s": 14.5,
+      "path": "examples/proof-run/frames/frame_00030.jpg",
+      "sharpness": 957.3,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_025.png",
+      "dynamic_fraction": 0.044,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_026",
+      "shot_id": "shot_0004",
+      "timestamp_s": 15.0,
+      "path": "examples/proof-run/frames/frame_00031.jpg",
+      "sharpness": 871.4,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_026.png",
+      "dynamic_fraction": 0.0596,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)"
+    },
+    {
+      "frame_id": "frame_027",
+      "shot_id": "shot_0004",
+      "timestamp_s": 15.5,
+      "path": "examples/proof-run/frames/frame_00032.jpg",
+      "sharpness": 875.5,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_027.png",
+      "dynamic_fraction": 0.0424,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_028",
+      "shot_id": "shot_0004",
+      "timestamp_s": 16.0,
+      "path": "examples/proof-run/frames/frame_00033.jpg",
+      "sharpness": 883.8,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_028.png",
+      "dynamic_fraction": 0.0434,
+      "selected": true,
+      "reject_reason": null
+    },
+    {
+      "frame_id": "frame_029",
+      "shot_id": "shot_0004",
+      "timestamp_s": 16.5,
+      "path": "examples/proof-run/frames/frame_00034.jpg",
+      "sharpness": 901.5,
+      "motion": 0.0,
+      "mask_path": "examples/proof-run/masks/frame_029.png",
+      "dynamic_fraction": 0.0428,
+      "selected": true,
+      "reject_reason": null
+    }
+  ],
+  "selected_frame_ids": [
+    "frame_002",
+    "frame_003",
+    "frame_004",
+    "frame_005",
+    "frame_006",
+    "frame_007",
+    "frame_008",
+    "frame_009",
+    "frame_015",
+    "frame_016",
+    "frame_017",
+    "frame_018",
+    "frame_019",
+    "frame_020",
+    "frame_021",
+    "frame_022",
+    "frame_023",
+    "frame_024",
+    "frame_025",
+    "frame_027",
+    "frame_028",
+    "frame_029"
+  ],
+  "chunks": [
+    {
+      "chunk_id": "world_00",
+      "frames": [
+        "frame_016",
+        "frame_017",
+        "frame_018",
+        "frame_019",
+        "frame_020",
+        "frame_021",
+        "frame_022",
+        "frame_023",
+        "frame_024",
+        "frame_025",
+        "frame_027",
+        "frame_028",
+        "frame_029"
+      ],
+      "portal_to": [
+        {
+          "to": "world_01",
+          "type": "door_portal",
+          "note": "zero/low overlap: connection is authored, not reconstructed"
+        }
+      ]
+    },
+    {
+      "chunk_id": "world_01",
+      "frames": [
+        "frame_002",
+        "frame_003",
+        "frame_004",
+        "frame_005",
+        "frame_006",
+        "frame_007",
+        "frame_008",
+        "frame_009",
+        "frame_015"
+      ],
+      "portal_to": []
+    }
+  ],
+  "orphan_frames": [],
+  "edges_accepted": [
+    {
+      "a": "frame_002",
+      "b": "frame_003",
+      "overlap": 0.7178,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_004",
+      "overlap": 0.5753,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_005",
+      "overlap": 0.5797,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_006",
+      "overlap": 0.4915,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_007",
+      "overlap": 0.6651,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_008",
+      "overlap": 0.5159,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_009",
+      "overlap": 0.5835,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_015",
+      "overlap": 0.5281,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_004",
+      "overlap": 0.6946,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_005",
+      "overlap": 0.5919,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_006",
+      "overlap": 0.5683,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_007",
+      "overlap": 0.4986,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_008",
+      "overlap": 0.553,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_009",
+      "overlap": 0.4836,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_015",
+      "overlap": 0.5516,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_005",
+      "overlap": 0.6922,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_006",
+      "overlap": 0.5712,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_007",
+      "overlap": 0.5602,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_008",
+      "overlap": 0.5328,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_009",
+      "overlap": 0.6252,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_015",
+      "overlap": 0.7207,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_006",
+      "overlap": 0.723,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_007",
+      "overlap": 0.5953,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_008",
+      "overlap": 0.7392,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_009",
+      "overlap": 0.5742,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_015",
+      "overlap": 0.6482,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_007",
+      "overlap": 0.7071,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_008",
+      "overlap": 0.6432,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_009",
+      "overlap": 0.6278,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_015",
+      "overlap": 0.594,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_008",
+      "overlap": 0.4871,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_009",
+      "overlap": 0.6588,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_015",
+      "overlap": 0.5461,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_009",
+      "overlap": 0.6962,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_015",
+      "overlap": 0.633,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_015",
+      "overlap": 0.6683,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_017",
+      "overlap": 0.8532,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_018",
+      "overlap": 0.7285,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_019",
+      "overlap": 0.6884,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_020",
+      "overlap": 0.5727,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_021",
+      "overlap": 0.56,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_022",
+      "overlap": 0.6219,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_023",
+      "overlap": 0.5433,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_024",
+      "overlap": 0.5642,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_025",
+      "overlap": 0.6556,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_027",
+      "overlap": 0.5795,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_028",
+      "overlap": 0.6199,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_029",
+      "overlap": 0.6503,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_018",
+      "overlap": 0.8478,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_019",
+      "overlap": 0.7071,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_020",
+      "overlap": 0.6681,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_021",
+      "overlap": 0.5679,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_022",
+      "overlap": 0.5483,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_023",
+      "overlap": 0.6316,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_024",
+      "overlap": 0.5692,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_025",
+      "overlap": 0.5763,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_027",
+      "overlap": 0.6267,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_028",
+      "overlap": 0.5588,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_029",
+      "overlap": 0.6324,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_019",
+      "overlap": 0.8471,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_020",
+      "overlap": 0.7046,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_021",
+      "overlap": 0.6843,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_022",
+      "overlap": 0.5666,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_023",
+      "overlap": 0.5705,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_024",
+      "overlap": 0.5875,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_025",
+      "overlap": 0.5791,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_027",
+      "overlap": 0.6433,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_028",
+      "overlap": 0.6455,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_029",
+      "overlap": 0.5612,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_020",
+      "overlap": 0.8469,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_021",
+      "overlap": 0.7179,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_022",
+      "overlap": 0.6831,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_023",
+      "overlap": 0.5799,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_024",
+      "overlap": 0.6012,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_025",
+      "overlap": 0.6044,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_027",
+      "overlap": 0.5576,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_028",
+      "overlap": 0.6293,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_019",
+      "b": "frame_029",
+      "overlap": 0.5974,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_021",
+      "overlap": 0.8523,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_022",
+      "overlap": 0.7206,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_023",
+      "overlap": 0.7031,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_024",
+      "overlap": 0.6104,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_025",
+      "overlap": 0.5693,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_027",
+      "overlap": 0.6128,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_028",
+      "overlap": 0.5437,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_020",
+      "b": "frame_029",
+      "overlap": 0.5909,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_022",
+      "overlap": 0.8514,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_023",
+      "overlap": 0.7176,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_024",
+      "overlap": 0.6864,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_025",
+      "overlap": 0.5726,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_027",
+      "overlap": 0.6114,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_028",
+      "overlap": 0.6265,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_021",
+      "b": "frame_029",
+      "overlap": 0.5779,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_022",
+      "b": "frame_023",
+      "overlap": 0.8496,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_022",
+      "b": "frame_024",
+      "overlap": 0.5978,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_022",
+      "b": "frame_025",
+      "overlap": 0.6423,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_022",
+      "b": "frame_027",
+      "overlap": 0.5426,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_022",
+      "b": "frame_028",
+      "overlap": 0.5982,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_022",
+      "b": "frame_029",
+      "overlap": 0.6303,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_023",
+      "b": "frame_024",
+      "overlap": 0.7225,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_023",
+      "b": "frame_025",
+      "overlap": 0.5709,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_023",
+      "b": "frame_027",
+      "overlap": 0.647,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_023",
+      "b": "frame_028",
+      "overlap": 0.6222,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_023",
+      "b": "frame_029",
+      "overlap": 0.6322,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_024",
+      "b": "frame_025",
+      "overlap": 0.7621,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_024",
+      "b": "frame_027",
+      "overlap": 0.6276,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_024",
+      "b": "frame_028",
+      "overlap": 0.685,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_024",
+      "b": "frame_029",
+      "overlap": 0.6061,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_025",
+      "b": "frame_027",
+      "overlap": 0.7608,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_025",
+      "b": "frame_028",
+      "overlap": 0.6219,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_025",
+      "b": "frame_029",
+      "overlap": 0.6691,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_027",
+      "b": "frame_028",
+      "overlap": 0.7665,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_027",
+      "b": "frame_029",
+      "overlap": 0.7563,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_028",
+      "b": "frame_029",
+      "overlap": 0.7669,
+      "method": "ncc_shift_search"
+    }
+  ],
+  "edges_rejected_low_overlap": [
+    {
+      "a": "frame_002",
+      "b": "frame_016",
+      "overlap": 0.1331,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_017",
+      "overlap": 0.1462,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_018",
+      "overlap": 0.124,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_019",
+      "overlap": 0.1585,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_020",
+      "overlap": 0.1456,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_021",
+      "overlap": 0.1538,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_022",
+      "overlap": 0.1574,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_023",
+      "overlap": 0.1341,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_024",
+      "overlap": 0.1174,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_025",
+      "overlap": 0.12,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_027",
+      "overlap": 0.1154,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_028",
+      "overlap": 0.1246,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_029",
+      "overlap": 0.1297,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_016",
+      "overlap": 0.138,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_017",
+      "overlap": 0.1269,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_018",
+      "overlap": 0.1445,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_019",
+      "overlap": 0.1388,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_020",
+      "overlap": 0.1519,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_021",
+      "overlap": 0.1373,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_022",
+      "overlap": 0.1476,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_023",
+      "overlap": 0.137,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_024",
+      "overlap": 0.1236,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_025",
+      "overlap": 0.1382,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_027",
+      "overlap": 0.1174,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_028",
+      "overlap": 0.1189,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_029",
+      "overlap": 0.1327,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_016",
+      "overlap": 0.1857,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_017",
+      "overlap": 0.1644,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_018",
+      "overlap": 0.15,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_019",
+      "overlap": 0.1832,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_020",
+      "overlap": 0.15,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_021",
+      "overlap": 0.1637,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_022",
+      "overlap": 0.1804,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_023",
+      "overlap": 0.1384,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_024",
+      "overlap": 0.1351,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_025",
+      "overlap": 0.162,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_027",
+      "overlap": 0.1326,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_028",
+      "overlap": 0.1393,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_004",
+      "b": "frame_029",
+      "overlap": 0.1589,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_016",
+      "overlap": 0.1647,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_017",
+      "overlap": 0.1712,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_018",
+      "overlap": 0.1609,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_019",
+      "overlap": 0.1412,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_020",
+      "overlap": 0.1626,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_021",
+      "overlap": 0.1358,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_022",
+      "overlap": 0.1461,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_023",
+      "overlap": 0.1385,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_024",
+      "overlap": 0.1253,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_025",
+      "overlap": 0.1357,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_027",
+      "overlap": 0.1222,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_028",
+      "overlap": 0.1256,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_005",
+      "b": "frame_029",
+      "overlap": 0.1327,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_016",
+      "overlap": 0.1683,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_017",
+      "overlap": 0.1732,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_018",
+      "overlap": 0.163,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_019",
+      "overlap": 0.1464,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_020",
+      "overlap": 0.1316,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_021",
+      "overlap": 0.1514,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_022",
+      "overlap": 0.1357,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_023",
+      "overlap": 0.1217,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_024",
+      "overlap": 0.1477,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_025",
+      "overlap": 0.1381,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_027",
+      "overlap": 0.1339,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_028",
+      "overlap": 0.1416,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_029",
+      "overlap": 0.1417,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_016",
+      "overlap": 0.1804,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_017",
+      "overlap": 0.1717,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_018",
+      "overlap": 0.1713,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_019",
+      "overlap": 0.1705,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_020",
+      "overlap": 0.1524,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_021",
+      "overlap": 0.1328,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_022",
+      "overlap": 0.1582,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_023",
+      "overlap": 0.1317,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_024",
+      "overlap": 0.1224,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_025",
+      "overlap": 0.1469,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_027",
+      "overlap": 0.1318,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_028",
+      "overlap": 0.122,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_007",
+      "b": "frame_029",
+      "overlap": 0.134,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_016",
+      "overlap": 0.1373,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_017",
+      "overlap": 0.1533,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_018",
+      "overlap": 0.1417,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_019",
+      "overlap": 0.1416,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_020",
+      "overlap": 0.1802,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_021",
+      "overlap": 0.1609,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_022",
+      "overlap": 0.155,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_023",
+      "overlap": 0.1668,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_024",
+      "overlap": 0.1332,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_025",
+      "overlap": 0.1314,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_027",
+      "overlap": 0.1368,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_028",
+      "overlap": 0.1239,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_029",
+      "overlap": 0.1245,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_016",
+      "overlap": 0.1711,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_017",
+      "overlap": 0.1533,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_018",
+      "overlap": 0.165,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_019",
+      "overlap": 0.1628,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_020",
+      "overlap": 0.1552,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_021",
+      "overlap": 0.1711,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_022",
+      "overlap": 0.1701,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_023",
+      "overlap": 0.1473,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_024",
+      "overlap": 0.1492,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_025",
+      "overlap": 0.1633,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_027",
+      "overlap": 0.138,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_028",
+      "overlap": 0.1483,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_029",
+      "overlap": 0.1583,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_016",
+      "overlap": 0.1559,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_017",
+      "overlap": 0.1664,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_018",
+      "overlap": 0.1703,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_019",
+      "overlap": 0.1675,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_020",
+      "overlap": 0.1681,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_021",
+      "overlap": 0.1593,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_022",
+      "overlap": 0.1246,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_023",
+      "overlap": 0.1575,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_024",
+      "overlap": 0.1097,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_025",
+      "overlap": 0.1362,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_027",
+      "overlap": 0.1454,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_028",
+      "overlap": 0.1388,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_029",
+      "overlap": 0.1282,
+      "method": "ncc_shift_search"
+    }
+  ],
+  "gates": {
+    "shot_method": "histogram_fallback(pyscenedetect_not_installed)",
+    "shots_detected": 6,
+    "shots_kept": 4,
+    "frames_extracted": 38,
+    "frames_after_gates": 22,
+    "sharpness_floor": 60.0,
+    "alignment_overlap_min": 0.2,
+    "chunks_found": 2,
+    "orphan_frames": [],
+    "rights": "own_capture",
+    "upload_allowed": true,
+    "aligned_clip": "examples/proof-run/aligned_clip.mp4",
+    "contact_sheet": "examples/proof-run/contact_sheet.jpg"
+  },
+  "honesty": "overlap measured by NCC shift search (VGGT/MASt3R is the research-grade adapter); chunks merge only on measured overlap >=0.20; portal joins + Atlas/HY fill are generative"
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+out/
+frames/
+*.mp4
+*.mkv
+.env
+
+!examples/*.mp4
+!examples/proof-run/*.mp4

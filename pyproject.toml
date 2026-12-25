@@ -1,0 +1,13 @@
+[project]
+name="3d-world-recreation"
+version="0.1.0"
+description="Movie -> aligned keyframes/clip -> Atlas/HY-World navigable 3D world"
+requires-python=">=3.10"
+dependencies=["numpy","Pillow"]
+
+[project.optional-dependencies]
+shots=["scenedetect"]
+sharp=["sharp-frames"]
+clip=["open-clip-torch"]
+mask=["sam2"]
+align=["vggt"]
