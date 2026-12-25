@@ -60,7 +60,7 @@ def run(shots, frames, out_dir, rights="private_research_owned_copy"):
 def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
              min_sharpness=60.0, similarity_ceiling=0.97, max_frames=64,
              transition="hard_cut", classifier="heuristic",
-             aligner="ncc", crop_letterbox=True):
+             aligner="ncc", crop_letterbox=True, target_windows=None):
     """Real end-to-end run on an actual video file.
     Optional adapters (classifier=qwen2.5-vl|florence2,
     aligner=pi3|mapanything|vggt) are hard gates: explicitly
@@ -85,6 +85,10 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
         shot_method = "histogram_fallback(pyscenedetect_not_installed)"
     crop = media.detect_letterbox(movie_path) if crop_letterbox else None
     extracted = media.extract_frames(movie_path, out/"frames", fps=fps, crop=crop)
+    if target_windows:  # Stage 0c: keep only planned target-clip windows
+        from .targeting import windows_cover
+        extracted = [(ts, fp) for ts, fp in extracted
+                     if windows_cover(target_windows, ts)]
     # classify shots by middle frame, assign frames to shots
     for s in shots:  # majority vote over shot frames (mid-frame is fragile)
         shot_frames = [f for t, f in extracted if s.start_s <= t < s.end_s]
@@ -164,6 +168,7 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
              "classifier": classifier, "aligner": aligner,
              "geometry_groups": geometry_groups,
              "discrete_frames": len(discrete_index),
+             "target_windows": target_windows,
              "adapter_status": {n: adapters.adapter_status(n)["available"]
                                 for n in adapters.ADAPTERS}}
     manifest = {"movie": str(movie_path), "shots_kept": [to_dict(s) for s in kept_shots],
@@ -186,3 +191,38 @@ def run_real(movie_path, out_dir, rights="own_capture", fps=2.0,
         chunks, discrete_frames_dir=str(out/"discrete_frames")))
     write_json(out/"discrete_frames_index.json", discrete_index)
     return manifest
+
+
+def run_agent(title, movie_path, out_dir, year=None, rights="private_research_owned_copy",
+              source_urls=(), fixture=None, max_zones=3, fps=2.0, **run_kw):
+    """Full movie-agent chain (user objective):
+    real movie -> research plot/scenes from web sources -> decide which
+    part of the world to generate (scored world plan) -> target clips
+    from the movie -> aligned continuous clip + discrete frames +
+    Atlas/HY payloads. Writes research.json, world_plan.json,
+    target_clips.json alongside the pipeline manifest."""
+    from .research import research_movie
+    from .planning import build_world_plan
+    from .targeting import match_zone_windows, cut_target_clips
+    from . import media
+    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    dossier = research_movie(title, year=year, source_urls=source_urls,
+                             fixture=fixture)
+    plan = build_world_plan(dossier, max_zones=max_zones)
+    duration = media.probe_duration(movie_path) if movie_path else None
+    targets = match_zone_windows(plan, [], duration_s=duration)
+    write_json(out/"research.json", dossier)
+    write_json(out/"world_plan.json", plan)
+    write_json(out/"target_clips.json", targets)
+    result = {"research": dossier, "world_plan": plan, "target_clips": targets}
+    if movie_path:
+        clips = cut_target_clips(movie_path, targets, out/"target_clips")
+        write_json(out/"target_clips_cut.json", clips)
+        manifest = run_real(movie_path, out, rights=rights, fps=fps,
+                            target_windows=targets, **run_kw)
+        manifest["world_plan_idea"] = plan["idea"]
+        manifest["target_clips"] = targets
+        write_json(out/"manifest.json", manifest)
+        result["manifest"] = manifest
+        result["target_clips_cut"] = clips
+    return result

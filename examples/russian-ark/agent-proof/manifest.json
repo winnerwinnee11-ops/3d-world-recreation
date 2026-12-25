@@ -1,0 +1,1400 @@
+{
+  "movie": "examples/synthetic-movie.mp4",
+  "shots_kept": [
+    {
+      "shot_id": "shot_0000",
+      "start_s": 0.0,
+      "end_s": 4.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "shot_id": "shot_0001",
+      "start_s": 4.0,
+      "end_s": 8.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "shot_id": "shot_0003",
+      "start_s": 10.0,
+      "end_s": 14.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "shot_id": "shot_0004",
+      "start_s": 14.0,
+      "end_s": 17.0,
+      "detector_score": 0.55,
+      "kind": "environment",
+      "location": null,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "shot_id": "shot_0005",
+      "start_s": 17.0,
+      "end_s": 19.0,
+      "detector_score": 0.55,
+      "kind": "unknown",
+      "location": null,
+      "aspect_ratio": null,
+      "focal_group": "unknown"
+    }
+  ],
+  "shots_dropped": [
+    [
+      "shot_0002",
+      "kind=dialogue dur=2.0"
+    ]
+  ],
+  "frames": [
+    {
+      "frame_id": "frame_000",
+      "shot_id": "shot_0000",
+      "timestamp_s": 3.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00008.jpg",
+      "sharpness": 1166.4,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_001",
+      "shot_id": "shot_0001",
+      "timestamp_s": 4.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00009.jpg",
+      "sharpness": 1209.2,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_002",
+      "shot_id": "shot_0001",
+      "timestamp_s": 4.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00010.jpg",
+      "sharpness": 1212.6,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_002.png",
+      "dynamic_fraction": 0.0728,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_003",
+      "shot_id": "shot_0001",
+      "timestamp_s": 5.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00011.jpg",
+      "sharpness": 1172.2,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_003.png",
+      "dynamic_fraction": 0.0711,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_004",
+      "shot_id": "shot_0001",
+      "timestamp_s": 5.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00012.jpg",
+      "sharpness": 3.5,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_004.png",
+      "dynamic_fraction": 0.2612,
+      "selected": false,
+      "reject_reason": "blur sharpness=4<60",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_005",
+      "shot_id": "shot_0001",
+      "timestamp_s": 6.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00013.jpg",
+      "sharpness": 4.4,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_005.png",
+      "dynamic_fraction": 0.0293,
+      "selected": false,
+      "reject_reason": "blur sharpness=4<60",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_006",
+      "shot_id": "shot_0001",
+      "timestamp_s": 6.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00014.jpg",
+      "sharpness": 1178.9,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_006.png",
+      "dynamic_fraction": 0.273,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_007",
+      "shot_id": "shot_0001",
+      "timestamp_s": 7.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00015.jpg",
+      "sharpness": 1140.6,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_007.png",
+      "dynamic_fraction": 0.0743,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_008",
+      "shot_id": "shot_0001",
+      "timestamp_s": 7.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00016.jpg",
+      "sharpness": 1216.1,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_008.png",
+      "dynamic_fraction": 0.0792,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_009",
+      "shot_id": "shot_0003",
+      "timestamp_s": 10.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00021.jpg",
+      "sharpness": 994.5,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_010",
+      "shot_id": "shot_0003",
+      "timestamp_s": 10.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00022.jpg",
+      "sharpness": 945.3,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_010.png",
+      "dynamic_fraction": 0.043,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_011",
+      "shot_id": "shot_0003",
+      "timestamp_s": 11.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00023.jpg",
+      "sharpness": 1024.3,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_011.png",
+      "dynamic_fraction": 0.0624,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_012",
+      "shot_id": "shot_0003",
+      "timestamp_s": 11.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00024.jpg",
+      "sharpness": 1031.3,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_012.png",
+      "dynamic_fraction": 0.0633,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_013",
+      "shot_id": "shot_0003",
+      "timestamp_s": 12.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00025.jpg",
+      "sharpness": 940.0,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_013.png",
+      "dynamic_fraction": 0.0627,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_014",
+      "shot_id": "shot_0003",
+      "timestamp_s": 12.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00026.jpg",
+      "sharpness": 1003.0,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_014.png",
+      "dynamic_fraction": 0.0444,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_015",
+      "shot_id": "shot_0003",
+      "timestamp_s": 13.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00027.jpg",
+      "sharpness": 990.0,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_015.png",
+      "dynamic_fraction": 0.0594,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_016",
+      "shot_id": "shot_0003",
+      "timestamp_s": 13.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00028.jpg",
+      "sharpness": 923.6,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_016.png",
+      "dynamic_fraction": 0.0602,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_017",
+      "shot_id": "shot_0004",
+      "timestamp_s": 14.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00029.jpg",
+      "sharpness": 947.8,
+      "motion": 0.0,
+      "mask_path": null,
+      "dynamic_fraction": 0.0,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_018",
+      "shot_id": "shot_0004",
+      "timestamp_s": 14.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00030.jpg",
+      "sharpness": 957.3,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_018.png",
+      "dynamic_fraction": 0.044,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_019",
+      "shot_id": "shot_0004",
+      "timestamp_s": 15.0,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00031.jpg",
+      "sharpness": 871.4,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_019.png",
+      "dynamic_fraction": 0.0596,
+      "selected": false,
+      "reject_reason": "near-duplicate viewpoint (CLIP cosine)",
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    },
+    {
+      "frame_id": "frame_020",
+      "shot_id": "shot_0004",
+      "timestamp_s": 15.5,
+      "path": "examples/russian-ark/agent-proof/frames/frame_00032.jpg",
+      "sharpness": 875.5,
+      "motion": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_020.png",
+      "dynamic_fraction": 0.0424,
+      "selected": true,
+      "reject_reason": null,
+      "width": 640,
+      "height": 360,
+      "aspect_ratio": 1.7778,
+      "focal_group": "unknown"
+    }
+  ],
+  "selected_frame_ids": [
+    "frame_000",
+    "frame_001",
+    "frame_002",
+    "frame_003",
+    "frame_006",
+    "frame_008",
+    "frame_009",
+    "frame_010",
+    "frame_011",
+    "frame_012",
+    "frame_013",
+    "frame_014",
+    "frame_015",
+    "frame_016",
+    "frame_017",
+    "frame_018",
+    "frame_020"
+  ],
+  "chunks": [
+    {
+      "chunk_id": "world_00",
+      "frames": [
+        "frame_009",
+        "frame_010",
+        "frame_011",
+        "frame_012",
+        "frame_013",
+        "frame_014",
+        "frame_015",
+        "frame_016",
+        "frame_017",
+        "frame_018",
+        "frame_020"
+      ],
+      "portal_to": [
+        {
+          "to": "world_01",
+          "type": "door_portal",
+          "note": "zero/low overlap: connection is authored, not reconstructed"
+        }
+      ],
+      "geometry_groups": [
+        "16:9|unknown"
+      ]
+    },
+    {
+      "chunk_id": "world_01",
+      "frames": [
+        "frame_000",
+        "frame_001",
+        "frame_002",
+        "frame_003",
+        "frame_006",
+        "frame_008"
+      ],
+      "portal_to": [],
+      "geometry_groups": [
+        "16:9|unknown"
+      ]
+    }
+  ],
+  "orphan_frames": [],
+  "edges_accepted": [
+    {
+      "a": "frame_000",
+      "b": "frame_001",
+      "overlap": 0.4871,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_002",
+      "overlap": 0.6588,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_003",
+      "overlap": 0.5921,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_006",
+      "overlap": 0.5776,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_008",
+      "overlap": 0.5461,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_002",
+      "overlap": 0.6962,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_003",
+      "overlap": 0.7749,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_006",
+      "overlap": 0.4558,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_008",
+      "overlap": 0.633,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_003",
+      "overlap": 0.6852,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_006",
+      "overlap": 0.582,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_008",
+      "overlap": 0.6683,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_006",
+      "overlap": 0.513,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_008",
+      "overlap": 0.4786,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_008",
+      "overlap": 0.7472,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_010",
+      "overlap": 0.8532,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_011",
+      "overlap": 0.7285,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_012",
+      "overlap": 0.6884,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_013",
+      "overlap": 0.5727,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_014",
+      "overlap": 0.56,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_015",
+      "overlap": 0.6219,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_016",
+      "overlap": 0.5433,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_017",
+      "overlap": 0.5642,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_018",
+      "overlap": 0.6556,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_009",
+      "b": "frame_020",
+      "overlap": 0.5795,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_011",
+      "overlap": 0.8478,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_012",
+      "overlap": 0.7071,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_013",
+      "overlap": 0.6681,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_014",
+      "overlap": 0.5679,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_015",
+      "overlap": 0.5483,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_016",
+      "overlap": 0.6316,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_017",
+      "overlap": 0.5692,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_018",
+      "overlap": 0.5763,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_010",
+      "b": "frame_020",
+      "overlap": 0.6267,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_012",
+      "overlap": 0.8471,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_013",
+      "overlap": 0.7046,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_014",
+      "overlap": 0.6843,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_015",
+      "overlap": 0.5666,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_016",
+      "overlap": 0.5705,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_017",
+      "overlap": 0.5875,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_018",
+      "overlap": 0.5791,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_011",
+      "b": "frame_020",
+      "overlap": 0.6433,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_013",
+      "overlap": 0.8469,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_014",
+      "overlap": 0.7179,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_015",
+      "overlap": 0.6831,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_016",
+      "overlap": 0.5799,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_017",
+      "overlap": 0.6012,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_018",
+      "overlap": 0.6044,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_012",
+      "b": "frame_020",
+      "overlap": 0.5576,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_013",
+      "b": "frame_014",
+      "overlap": 0.8523,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_013",
+      "b": "frame_015",
+      "overlap": 0.7206,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_013",
+      "b": "frame_016",
+      "overlap": 0.7031,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_013",
+      "b": "frame_017",
+      "overlap": 0.6104,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_013",
+      "b": "frame_018",
+      "overlap": 0.5693,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_013",
+      "b": "frame_020",
+      "overlap": 0.6128,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_014",
+      "b": "frame_015",
+      "overlap": 0.8514,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_014",
+      "b": "frame_016",
+      "overlap": 0.7176,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_014",
+      "b": "frame_017",
+      "overlap": 0.6864,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_014",
+      "b": "frame_018",
+      "overlap": 0.5726,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_014",
+      "b": "frame_020",
+      "overlap": 0.6114,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_016",
+      "overlap": 0.8496,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_017",
+      "overlap": 0.5978,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_018",
+      "overlap": 0.6423,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_015",
+      "b": "frame_020",
+      "overlap": 0.5426,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_017",
+      "overlap": 0.7225,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_018",
+      "overlap": 0.5709,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_016",
+      "b": "frame_020",
+      "overlap": 0.647,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_018",
+      "overlap": 0.7621,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_017",
+      "b": "frame_020",
+      "overlap": 0.6276,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_018",
+      "b": "frame_020",
+      "overlap": 0.7608,
+      "method": "ncc_shift_search"
+    }
+  ],
+  "edges_rejected_low_overlap": [
+    {
+      "a": "frame_000",
+      "b": "frame_009",
+      "overlap": 0.1804,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_010",
+      "overlap": 0.1717,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_011",
+      "overlap": 0.1713,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_012",
+      "overlap": 0.1705,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_013",
+      "overlap": 0.1524,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_014",
+      "overlap": 0.1328,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_015",
+      "overlap": 0.1582,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_016",
+      "overlap": 0.1317,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_017",
+      "overlap": 0.1224,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_018",
+      "overlap": 0.1469,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_000",
+      "b": "frame_020",
+      "overlap": 0.1318,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_009",
+      "overlap": 0.1373,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_010",
+      "overlap": 0.1533,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_011",
+      "overlap": 0.1417,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_012",
+      "overlap": 0.1416,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_013",
+      "overlap": 0.1802,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_014",
+      "overlap": 0.1609,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_015",
+      "overlap": 0.155,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_016",
+      "overlap": 0.1668,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_017",
+      "overlap": 0.1332,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_018",
+      "overlap": 0.1314,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_001",
+      "b": "frame_020",
+      "overlap": 0.1368,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_009",
+      "overlap": 0.1711,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_010",
+      "overlap": 0.1533,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_011",
+      "overlap": 0.165,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_012",
+      "overlap": 0.1628,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_013",
+      "overlap": 0.1552,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_014",
+      "overlap": 0.1711,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_015",
+      "overlap": 0.1701,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_016",
+      "overlap": 0.1473,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_017",
+      "overlap": 0.1492,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_018",
+      "overlap": 0.1633,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_002",
+      "b": "frame_020",
+      "overlap": 0.138,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_009",
+      "overlap": 0.1949,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_010",
+      "overlap": 0.172,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_011",
+      "overlap": 0.1647,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_012",
+      "overlap": 0.173,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_013",
+      "overlap": 0.164,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_014",
+      "overlap": 0.175,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_015",
+      "overlap": 0.1959,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_016",
+      "overlap": 0.1533,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_017",
+      "overlap": 0.1568,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_018",
+      "overlap": 0.1756,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_003",
+      "b": "frame_020",
+      "overlap": 0.1397,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_009",
+      "overlap": 0.1626,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_010",
+      "overlap": 0.1696,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_011",
+      "overlap": 0.1755,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_012",
+      "overlap": 0.181,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_013",
+      "overlap": 0.1346,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_014",
+      "overlap": 0.1718,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_015",
+      "overlap": 0.1353,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_016",
+      "overlap": 0.1165,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_017",
+      "overlap": 0.1387,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_018",
+      "overlap": 0.1542,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_006",
+      "b": "frame_020",
+      "overlap": 0.1211,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_009",
+      "overlap": 0.1559,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_010",
+      "overlap": 0.1664,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_011",
+      "overlap": 0.1703,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_012",
+      "overlap": 0.1675,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_013",
+      "overlap": 0.1681,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_014",
+      "overlap": 0.1593,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_015",
+      "overlap": 0.1246,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_016",
+      "overlap": 0.1575,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_017",
+      "overlap": 0.1097,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_018",
+      "overlap": 0.1362,
+      "method": "ncc_shift_search"
+    },
+    {
+      "a": "frame_008",
+      "b": "frame_020",
+      "overlap": 0.1454,
+      "method": "ncc_shift_search"
+    }
+  ],
+  "gates": {
+    "shot_method": "histogram_fallback(pyscenedetect_not_installed)",
+    "shots_detected": 6,
+    "shots_kept": 5,
+    "frames_extracted": 25,
+    "frames_after_gates": 17,
+    "sharpness_floor": 60.0,
+    "alignment_overlap_min": 0.2,
+    "chunks_found": 2,
+    "orphan_frames": [],
+    "rights": "own_capture",
+    "upload_allowed": true,
+    "aligned_clip": "examples/russian-ark/agent-proof/aligned_clip.mp4",
+    "contact_sheet": "examples/russian-ark/agent-proof/contact_sheet.jpg",
+    "transition": "hard_cut",
+    "letterbox_crop": {
+      "w": 640,
+      "h": 360,
+      "x": 0,
+      "y": 0,
+      "samples": 44,
+      "source_width": 640,
+      "source_height": 360,
+      "kept_area_fraction": 1.0,
+      "is_letterbox": false
+    },
+    "classifier": "heuristic",
+    "aligner": "ncc",
+    "geometry_groups": {
+      "16:9|unknown": [
+        "frame_000",
+        "frame_001",
+        "frame_002",
+        "frame_003",
+        "frame_006",
+        "frame_008",
+        "frame_009",
+        "frame_010",
+        "frame_011",
+        "frame_012",
+        "frame_013",
+        "frame_014",
+        "frame_015",
+        "frame_016",
+        "frame_017",
+        "frame_018",
+        "frame_020"
+      ]
+    },
+    "discrete_frames": 17,
+    "target_windows": [
+      {
+        "zone_id": "zone_00",
+        "name": "Hermitage galleries route (paintings/statues corridors)",
+        "role": "primary_hero",
+        "windows": [
+          {
+            "start_s": 3.17,
+            "end_s": 12.67
+          }
+        ],
+        "method": "proportional_unconfirmed_confirm_on_contact_sheet",
+        "total_s": 9.5
+      },
+      {
+        "zone_id": "zone_01",
+        "name": "Nicholas Hall 1913 grand ball",
+        "role": "secondary_portal",
+        "windows": [
+          {
+            "start_s": 6.33,
+            "end_s": 15.83
+          }
+        ],
+        "method": "proportional_unconfirmed_confirm_on_contact_sheet",
+        "total_s": 9.5
+      }
+    ],
+    "adapter_status": {
+      "qwen2.5-vl": false,
+      "florence2": false,
+      "pi3": false,
+      "mapanything": false,
+      "vggt": false,
+      "depth-anything-3": false,
+      "viewcrafter": false
+    }
+  },
+  "honesty": "overlap measured by NCC shift search (VGGT/MASt3R is the research-grade adapter); chunks merge only on measured overlap >=0.20; portal joins + Atlas/HY fill are generative",
+  "world_plan_idea": "Build the world of Russian Ark as 2 navigable zone(s). Primary hero zone: Hermitage galleries route (paintings/statues corridors) (score 0.876) -- Slow continuous glide through museum galleries and corridors lined with paintings, statues, columns and gilded arches; present-day visitors sparse; camera turns revisit surfaces, giving dense overlapping frames along one Secondary portal zone(s): Nicholas Hall 1913 grand ball. Film is a continuous take: target clips are windows of one camera path, so overlap is inherent; the job is choosing the slowest, least crowded, most recognizable window.",
+  "target_clips": [
+    {
+      "zone_id": "zone_00",
+      "name": "Hermitage galleries route (paintings/statues corridors)",
+      "role": "primary_hero",
+      "windows": [
+        {
+          "start_s": 3.17,
+          "end_s": 12.67
+        }
+      ],
+      "method": "proportional_unconfirmed_confirm_on_contact_sheet",
+      "total_s": 9.5
+    },
+    {
+      "zone_id": "zone_01",
+      "name": "Nicholas Hall 1913 grand ball",
+      "role": "secondary_portal",
+      "windows": [
+        {
+          "start_s": 6.33,
+          "end_s": 15.83
+        }
+      ],
+      "method": "proportional_unconfirmed_confirm_on_contact_sheet",
+      "total_s": 9.5
+    }
+  ]
+}

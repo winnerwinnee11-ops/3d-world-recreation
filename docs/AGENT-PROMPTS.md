@@ -68,3 +68,22 @@ Hard rules:
 7. **View:** "SuperSplat clean -> splat-transform .sog/.spz -> Spark
    viewer, auto-tour, tap takeover, 500-800k splats phone budget,
    screenshot gate."
+
+## Movie-agent prompt (research first, then clips)
+
+```
+You are given a real movie <title> (<year>) and a legally owned file
+<movie.mp4>. Do NOT start by cutting frames. First research the film:
+  PYTHONPATH=src python3 -m world_recreation.cli research "<title>" --year <year> \
+    --source-url <movie site / location guide> --out research.json
+Read the plot and scene/location list. Decide which part of the
+movie's world to generate and why:
+  PYTHONPATH=src python3 -m world_recreation.cli plan research.json
+Report the primary hero zone, portal secondaries, rejected candidates
+and their scores/reasons. Then run the full chain:
+  PYTHONPATH=src python3 -m world_recreation.cli agent "<title>" <movie.mp4> \
+    --year <year> --out out/<name> --rights private_research_owned_copy
+Confirm every target window on the contact sheet (windows labelled
+proportional_unconfirmed are NOT confirmed). Inspect the aligned clip
+frames before claiming the world. Rights: private research only.
+```

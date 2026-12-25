@@ -1,8 +1,11 @@
 # 3D World Recreation
 
-**Objective 1:** movie in → agent → properly aligned, continuous world clip +
-curated keyframe set → World Labs Atlas / Tencent HY-World 2.0 →
-navigable 3D world.
+**Objective:** agent given a real movie → researches plot/scene list
+from web sources (Wikipedia, movie sites) → decides which part of the
+movie's world to generate (scored world plan) → takes target clips from
+the movie → properly aligned, continuous world clip + curated keyframe
+set → World Labs Atlas / Tencent HY-World 2.0 → navigable 3D world.
+Full design: `docs/MOVIE-AGENT.md`.
 
 > Status: **proven end-to-end on a synthetic disjoint-cut movie**
 > (see Proof), pushed to GitHub (see "GitHub" below). Binary proof
@@ -16,7 +19,13 @@ There is no single end-to-end agent that turns disjointed Hollywood cuts
 into one seamless world. The solvable chain is:
 
 ```
-movie (legally owned copy, private research)
+movie title + file (legally owned copy, private research)
+  → 0a. research                Wikipedia + movie-source pages -> plot,
+                                locations, scene candidates (research.py)
+  → 0b. world plan              scored zones, primary hero + portals,
+                                rejected candidates with reasons (planning.py)
+  → 0c. clip targeting          zone -> time windows -> target subclips
+                                (targeting.py; unconfirmed windows labelled)
   → 1. shot segmentation        PySceneDetect (never mix unrelated angles)
   → 2. environment-shot filter  drop dialogue close-ups / inserts / credits
                                 (heuristic default; Qwen2.5-VL-7B /
@@ -117,7 +126,10 @@ PYTHONPATH=src python3 -m world_recreation.cli make-test-movie --out examples/sy
 PYTHONPATH=src python3 -m world_recreation.cli run examples/synthetic-movie.mp4 --out examples/proof-run --rights own_capture
 # a real (legally owned / public-domain) movie:
 PYTHONPATH=src python3 -m world_recreation.cli run <movie.mp4> --out out/<name> --rights private_research_owned_copy
-PYTHONPATH=src python3 -m unittest discover -s tests -v   # 8/8 pass
+# FULL movie agent: research -> world plan -> target clips -> aligned clip
+PYTHONPATH=src python3 -m world_recreation.cli agent "Russian Ark" <movie.mp4> --year 2002 --out out/russian-ark --rights private_research_owned_copy
+PYTHONPATH=src python3 -m world_recreation.cli research "Russian Ark" --year 2002 --out research.json
+PYTHONPATH=src python3 -m unittest discover -s tests -v   # 11/11 pass
 ```
 
 Needs: ffmpeg/ffprobe, Python 3.10+, numpy, Pillow. Heavy research
@@ -158,7 +170,14 @@ Moving actor throughout. Pipeline result vs ground truth:
   `aligned_clip_plan.json`, `atlas_payload.json` (images per chunk),
   `hyworld_payload.json` (discrete frames preferred), `frames/`,
   `masks/`.
-- Tests: **8/8 pass**, including synthetic end-to-end, letterbox
+- Movie agent (2026-12-25): live Wikipedia research on Russian Ark
+  (single-take detected, locations + scene candidates), curated fixture
+  scoring (galleries route 0.876 > crowded Nicholas Hall ball 0.768),
+  full agent chain on synthetic movie in
+  `examples/russian-ark/agent-proof/` (research/plan/target clips/
+  aligned clip/payloads; windows labelled unconfirmed). No copyrighted
+  footage downloaded or processed.
+- Tests: **11/11 pass**, including agent end-to-end, synthetic end-to-end, letterbox
   cropdetect strip, hard-cut default, geometry grouping, adapter
   hard gates.
 
@@ -186,6 +205,9 @@ local workspace and can be added via web upload if wanted.
 - [x] Proven end-to-end on synthetic disjoint-cut movie (6/6 shots,
       2 chunks, aligned clip + payloads, contact sheet inspected)
 - [x] GitHub repo created → text snapshot pushed + read-back verified
+- [x] Movie agent stage 0: web research (Wikipedia + source URLs) ->
+      scored world plan -> clip targeting -> aligned clip
+      (docs/MOVIE-AGENT.md; Russian Ark fixture + synthetic proof)
 - [x] ffmpeg keyframes + sharpness + dedup on real video file,
       contact sheet inspected (PySceneDetect/CLIP adapters optional)
 - [ ] Pi3/MapAnything/VGGT alignment on one location's disjoint shots,

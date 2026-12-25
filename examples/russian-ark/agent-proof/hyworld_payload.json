@@ -1,0 +1,13 @@
+{
+  "provider": "tencent_hy_world_2.0",
+  "route": "WorldMirror 2.0 (photos/video -> depth/normals/poses/pointcloud/3DGS)",
+  "preferred_input": "discrete_frames (photos, no transitions)",
+  "input_discrete_frames_dir": "examples/russian-ark/agent-proof/discrete_frames",
+  "input_clip_hard_cut_only": "aligned_clip.mp4",
+  "warning": "never feed a crossfaded clip: alpha-blended ghost frames corrupt depth and camera-pose estimation",
+  "chunks": [
+    "world_00",
+    "world_01"
+  ],
+  "licence_note": "Tencent Community License: excludes EU/UK/South Korea, >1M MAU separate licence, no training other AI; world-gen 4+ GPUs, WorldMirror single GPU"
+}

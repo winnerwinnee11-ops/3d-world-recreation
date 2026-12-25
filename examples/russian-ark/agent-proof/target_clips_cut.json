@@ -1,0 +1,14 @@
+[
+  {
+    "zone_id": "zone_00",
+    "path": "examples/russian-ark/agent-proof/target_clips/zone_00_00.mp4",
+    "start_s": 3.17,
+    "end_s": 12.67
+  },
+  {
+    "zone_id": "zone_01",
+    "path": "examples/russian-ark/agent-proof/target_clips/zone_01_00.mp4",
+    "start_s": 6.33,
+    "end_s": 15.83
+  }
+]

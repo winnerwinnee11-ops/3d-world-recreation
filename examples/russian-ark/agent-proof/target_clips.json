@@ -1,0 +1,28 @@
+[
+  {
+    "zone_id": "zone_00",
+    "name": "Hermitage galleries route (paintings/statues corridors)",
+    "role": "primary_hero",
+    "windows": [
+      {
+        "start_s": 3.17,
+        "end_s": 12.67
+      }
+    ],
+    "method": "proportional_unconfirmed_confirm_on_contact_sheet",
+    "total_s": 9.5
+  },
+  {
+    "zone_id": "zone_01",
+    "name": "Nicholas Hall 1913 grand ball",
+    "role": "secondary_portal",
+    "windows": [
+      {
+        "start_s": 6.33,
+        "end_s": 15.83
+      }
+    ],
+    "method": "proportional_unconfirmed_confirm_on_contact_sheet",
+    "total_s": 9.5
+  }
+]

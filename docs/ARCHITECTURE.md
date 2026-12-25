@@ -5,6 +5,17 @@ optional adapters behind guarded imports. Every stage writes JSON
 artifacts with rejection reasons — an agent must be able to explain why
 every frame/shot/edge was dropped.
 
+## Stage 0: movie research -> world plan -> clip targeting
+
+`research.py` (Wikipedia API + user source URLs, public metadata only)
+-> `planning.py` (scored zones: recognizability, camera continuity,
+overlap, texture, low-dynamic, presence; primary hero + portal
+secondaries + rejected list) -> `targeting.py` (curated window >
+shot-location match > proportional-unconfirmed, always labelled;
+ffmpeg hard-cut subclips). `pipeline.run_agent` chains stage 0 into
+the frame pipeline, filtering extracted frames to target windows.
+Design + proof: docs/MOVIE-AGENT.md.
+
 ## Adapter wiring (real runs)
 
 1. **Shots:** `shots.detect_shots_pyscenedetect()` (BSD-3). Tune

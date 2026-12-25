@@ -116,3 +116,52 @@ class TestUpgrades2026(unittest.TestCase):
             self.assertGreater(m["gates"]["discrete_frames"], 0)
             self.assertTrue((td/"out"/"discrete_frames_index.json").exists())
             self.assertTrue(m["gates"]["geometry_groups"])
+
+class TestMovieAgent(unittest.TestCase):
+    FIXTURE = pathlib.Path(__file__).resolve().parents[1]/"examples"/"russian-ark"/"research_fixture.json"
+    def test_research_fixture_and_plan_scoring(self):
+        from world_recreation.research import research_movie
+        from world_recreation.planning import build_world_plan
+        dossier = research_movie("Russian Ark", year=2002, fixture=str(self.FIXTURE))
+        self.assertTrue(dossier["single_take"])
+        plan = build_world_plan(dossier, max_zones=3)
+        # galleries route beats iconic-but-crowded ball on reconstruction score
+        self.assertIn("galleries", plan["zones"][0]["name"])
+        self.assertEqual(plan["zones"][0]["role"], "primary_hero")
+        self.assertGreater(plan["zones"][0]["score"], plan["zones"][1]["score"])
+        self.assertTrue(plan["rejected_candidates"])
+        for z in plan["zones"]:
+            self.assertIn("acceptance", z["target_clip"])
+    def test_targeting_methods_and_stagger(self):
+        from world_recreation.targeting import match_zone_windows, windows_cover
+        plan = {"zones": [
+            {"zone_id": "zone_00", "name": "A", "role": "primary_hero",
+             "known_window": {"start_s": 10, "end_s": 70}, "search_terms": ["a"],
+             "target_clip": {"goal_s": 240}},
+            {"zone_id": "zone_01", "name": "B", "role": "secondary_portal",
+             "known_window": None, "search_terms": ["street"],
+             "target_clip": {"goal_s": 240}}]}
+        shots = [{"shot_id": "s1", "start_s": 100, "end_s": 160,
+                  "kind": "environment", "location": "main street"}]
+        targets = match_zone_windows(plan, shots, duration_s=600)
+        self.assertEqual(targets[0]["method"], "curated_known_window")
+        self.assertEqual(targets[1]["method"], "shot_location_match")
+        self.assertEqual(windows_cover(targets, 120), "zone_01")
+        self.assertIsNone(windows_cover(targets, 300))
+    def test_agent_end_to_end_synthetic(self):
+        from world_recreation.synthetic import make_test_movie
+        from world_recreation.pipeline import run_agent
+        with tempfile.TemporaryDirectory() as td:
+            td = pathlib.Path(td); movie = td/"movie.mp4"
+            make_test_movie(movie)
+            result = run_agent("Russian Ark", movie, td/"out", year=2002,
+                               fixture=str(self.FIXTURE), rights="own_capture",
+                               max_zones=2)
+            self.assertEqual(len(result["world_plan"]["zones"]), 2)
+            self.assertTrue(result["manifest"]["chunks"])
+            for name in ("research.json", "world_plan.json", "target_clips.json",
+                         "target_clips_cut.json", "aligned_clip.mp4",
+                         "manifest.json", "atlas_payload.json"):
+                self.assertTrue((td/"out"/name).exists(), name)
+            # unconfirmed windows are labelled, never claimed measured
+            self.assertIn("unconfirmed", result["target_clips"][0]["method"])

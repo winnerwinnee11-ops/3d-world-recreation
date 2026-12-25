@@ -1,0 +1,138 @@
+{
+  "movie": {
+    "title": "Russian Ark",
+    "year": 2002
+  },
+  "idea": "Build the world of Russian Ark as 2 navigable zone(s). Primary hero zone: Hermitage galleries route (paintings/statues corridors) (score 0.876) -- Slow continuous glide through museum galleries and corridors lined with paintings, statues, columns and gilded arches; present-day visitors sparse; camera turns revisit surfaces, giving dense overlapping frames along one Secondary portal zone(s): Nicholas Hall 1913 grand ball. Film is a continuous take: target clips are windows of one camera path, so overlap is inherent; the job is choosing the slowest, least crowded, most recognizable window.",
+  "zones": [
+    {
+      "zone_id": "zone_00",
+      "role": "primary_hero",
+      "name": "Hermitage galleries route (paintings/statues corridors)",
+      "description": "Slow continuous glide through museum galleries and corridors lined with paintings, statues, columns and gilded arches; present-day visitors sparse; camera turns revisit surfaces, giving dense overlapping frames along one connected route.",
+      "score": 0.876,
+      "sub_scores": {
+        "recognizability": 0.85,
+        "camera_continuity": 0.9,
+        "overlap_potential": 0.85,
+        "architecture_texture": 0.95,
+        "screen_presence": 1.0,
+        "low_dynamic": 0.75
+      },
+      "reasons": [
+        "continuous camera move -> dense overlapping frames",
+        "iconic/recognizable place"
+      ],
+      "known_window": null,
+      "search_terms": [
+        "gallery",
+        "galleries",
+        "corridor",
+        "paintings"
+      ],
+      "target_clip": {
+        "goal_s": 360,
+        "min_s": 60,
+        "max_s": 420,
+        "order": "camera-path order (as filmed); never reorder frames across a cut inside one zone",
+        "acceptance": [
+          "environment shots only (no dialogue close-ups/credits)",
+          "sharpness gate + dynamic mask fraction <= 0.60",
+          "measured overlap edges >= 0.20 inside the zone",
+          "COLMAP/VGGT registration >= 90% before splat training",
+          "contact sheet inspected before any world claim"
+        ]
+      }
+    },
+    {
+      "zone_id": "zone_01",
+      "role": "secondary_portal",
+      "name": "Nicholas Hall 1913 grand ball",
+      "description": "Most iconic sequence: vast gilded ballroom, hundreds of dancers in period costume, live orchestra. Highly recognizable but crowd-dense; dancers occlude architecture and move constantly.",
+      "score": 0.768,
+      "sub_scores": {
+        "recognizability": 1.0,
+        "camera_continuity": 0.9,
+        "overlap_potential": 0.65,
+        "architecture_texture": 0.9,
+        "screen_presence": 1.0,
+        "low_dynamic": 0.05
+      },
+      "reasons": [
+        "continuous camera move -> dense overlapping frames",
+        "heavy crowd/dynamic content -> masking burden, ghosting risk",
+        "iconic/recognizable place"
+      ],
+      "known_window": null,
+      "search_terms": [
+        "ball",
+        "nicholas",
+        "ballroom",
+        "dancers"
+      ],
+      "target_clip": {
+        "goal_s": 240,
+        "min_s": 60,
+        "max_s": 420,
+        "order": "camera-path order (as filmed); never reorder frames across a cut inside one zone",
+        "acceptance": [
+          "environment shots only (no dialogue close-ups/credits)",
+          "sharpness gate + dynamic mask fraction <= 0.60",
+          "measured overlap edges >= 0.20 inside the zone",
+          "COLMAP/VGGT registration >= 90% before splat training",
+          "contact sheet inspected before any world claim"
+        ]
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "name": "Grand staircase exit to the Neva",
+      "score": 0.739,
+      "reasons": [
+        "continuous camera move -> dense overlapping frames",
+        "iconic/recognizable place"
+      ]
+    },
+    {
+      "name": "Throne room / Peter the Great vignette",
+      "score": 0.667,
+      "reasons": [
+        "continuous camera move -> dense overlapping frames"
+      ]
+    },
+    {
+      "name": "Siege storeroom (coffin maker)",
+      "score": 0.546,
+      "reasons": [
+        "continuous camera move -> dense overlapping frames"
+      ]
+    }
+  ],
+  "portal_rule": "zones with no measured overlap stay separate world chunks joined by labelled door portals; never fake-merge (generative fill is labelled)",
+  "weights": {
+    "recognizability": 0.22,
+    "camera_continuity": 0.22,
+    "overlap_potential": 0.18,
+    "architecture_texture": 0.14,
+    "screen_presence": 0.1,
+    "low_dynamic": 0.14
+  },
+  "sources": [
+    {
+      "source": "wikipedia",
+      "title": "Russian Ark",
+      "url": "https://en.wikipedia.org/wiki/Russian_Ark"
+    },
+    {
+      "source": "web",
+      "title": "Sequence plan for Russian Ark (2002)",
+      "url": "https://en.plan-sequences.com/categories-of-shot-sequences/russian-arch-sequence-plan-2002"
+    },
+    {
+      "source": "web",
+      "title": "Russian Ark analysis (Sightlines)",
+      "url": "http://sightlines.media/film/16646/russian-ark-2002"
+    }
+  ]
+}

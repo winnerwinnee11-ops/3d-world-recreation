@@ -1,0 +1,177 @@
+{
+  "fps": 24,
+  "transition": "hard_cut",
+  "segments": [
+    {
+      "frame_id": "frame_009",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00021.jpg",
+      "timestamp_s": 10.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": null
+    },
+    {
+      "frame_id": "frame_010",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00022.jpg",
+      "timestamp_s": 10.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_010.png"
+    },
+    {
+      "frame_id": "frame_011",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00023.jpg",
+      "timestamp_s": 11.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_011.png"
+    },
+    {
+      "frame_id": "frame_012",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00024.jpg",
+      "timestamp_s": 11.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_012.png"
+    },
+    {
+      "frame_id": "frame_013",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00025.jpg",
+      "timestamp_s": 12.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_013.png"
+    },
+    {
+      "frame_id": "frame_014",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00026.jpg",
+      "timestamp_s": 12.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_014.png"
+    },
+    {
+      "frame_id": "frame_015",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00027.jpg",
+      "timestamp_s": 13.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_015.png"
+    },
+    {
+      "frame_id": "frame_016",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00028.jpg",
+      "timestamp_s": 13.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_016.png"
+    },
+    {
+      "frame_id": "frame_017",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00029.jpg",
+      "timestamp_s": 14.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": null
+    },
+    {
+      "frame_id": "frame_018",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00030.jpg",
+      "timestamp_s": 14.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_018.png"
+    },
+    {
+      "frame_id": "frame_020",
+      "chunk_id": "world_00",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00032.jpg",
+      "timestamp_s": 15.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_020.png"
+    },
+    {
+      "frame_id": "frame_000",
+      "chunk_id": "world_01",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00008.jpg",
+      "timestamp_s": 3.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": null
+    },
+    {
+      "frame_id": "frame_001",
+      "chunk_id": "world_01",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00009.jpg",
+      "timestamp_s": 4.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": null
+    },
+    {
+      "frame_id": "frame_002",
+      "chunk_id": "world_01",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00010.jpg",
+      "timestamp_s": 4.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_002.png"
+    },
+    {
+      "frame_id": "frame_003",
+      "chunk_id": "world_01",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00011.jpg",
+      "timestamp_s": 5.0,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_003.png"
+    },
+    {
+      "frame_id": "frame_006",
+      "chunk_id": "world_01",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00014.jpg",
+      "timestamp_s": 6.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_006.png"
+    },
+    {
+      "frame_id": "frame_008",
+      "chunk_id": "world_01",
+      "source_path": "examples/russian-ark/agent-proof/frames/frame_00016.jpg",
+      "timestamp_s": 7.5,
+      "hold_s": 1.0,
+      "transition": "hard_cut",
+      "crossfade_s": 0.0,
+      "mask_path": "examples/russian-ark/agent-proof/masks/frame_008.png"
+    }
+  ],
+  "ffmpeg_note": "HARD CUTS only for reconstruction input: xfade ghost frames corrupt WorldMirror depth/pose estimation. Preferred input is the discrete frame folder; crossfade is review-only. Smooth camera motion comes from Atlas/HY novel-view generation, not from transitions."
+}
